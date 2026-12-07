@@ -1,0 +1,131 @@
+{
+  "grupos": [
+    {"id": "inicio", "nombre": "Primeros punteos", "descripcion": "Cómo se lee una tablatura y cómo se coloca la mano para tocar notas sueltas."},
+    {"id": "melodias", "nombre": "Melodías populares", "descripcion": "Canciones de toda la vida, nota a nota."},
+    {"id": "rock", "nombre": "Rock", "descripcion": "Riffs hechos para esta aplicación: quintas y pentatónicas de Mi y de La."},
+    {"id": "blues", "nombre": "Blues", "descripcion": "Tresillos, balanceo y preguntas con respuesta. También hechos para la aplicación."},
+    {"id": "flamenco", "nombre": "Flamenco", "descripcion": "Falsetas sencillas sobre la cadencia andaluza y el modo de Mi. También hechas para la aplicación."}
+  ],
+  "riffs": [
+    {
+      "id": "leer-tablatura", "titulo": "Leer una tablatura", "grupo": "inicio", "dificultad": 1, "bpm": 60, "compas": 4, "unidad": 1,
+      "explicacion": "Seis líneas, una por cuerda: la de abajo es la sexta, la más gruesa, y la de arriba la primera. El número dice qué traste se pisa y el cero es la cuerda al aire. Se lee de izquierda a derecha.",
+      "consejo": "Mira la línea que se enciende y toca esa cuerda sin mirar la mano. Todavía no hay que pisar nada.",
+      "compases": ["6/0 6/0 6/0 6/0", "5/0 5/0 5/0 5/0", "4/0 4/0 4/0 4/0", "3/0 3/0 3/0 3/0", "2/0 2/0 2/0 2/0", "1/0 1/0 1/0 1/0"]
+    },
+    {
+      "id": "cuerdas-al-aire", "titulo": "Cuerdas al aire saltando", "grupo": "inicio", "dificultad": 1, "bpm": 65, "compas": 4, "unidad": 1,
+      "explicacion": "La mano derecha aprende a encontrar cada cuerda sin mirar: primero de vecina en vecina y después saltándose una.",
+      "consejo": "Apoya el canto de la mano junto al puente: desde ahí, todas las cuerdas quedan siempre a la misma distancia.",
+      "compases": ["6/0 5/0 4/0 3/0", "2/0 1/0 2/0 3/0", "4/0 5/0 6/0 5/0", "6/0 4/0 5/0 3/0", "4/0 2/0 3/0 1/0", "1/0 2/0 3/0 -"]
+    },
+    {
+      "id": "pua-alterna", "titulo": "Púa alterna", "grupo": "inicio", "dificultad": 1, "bpm": 60, "compas": 4, "unidad": 2,
+      "explicacion": "Dos notas por pulso: la primera con la púa hacia abajo y la segunda hacia arriba, siempre. Abajo-arriba, abajo-arriba, aunque cambies de cuerda.",
+      "consejo": "La púa apenas asoma y se mueve lo mínimo. Si se engancha al subir, inclínala un poco.",
+      "compases": ["6/0 6/0 6/0 6/0 6/0 6/0 6/0 6/0", "5/0 5/0 5/0 5/0 5/0 5/0 5/0 5/0", "4/0 4/0 5/0 5/0 4/0 4/0 5/0 5/0", "3/0 3/0 4/0 4/0 5/0 5/0 6/0 6/0", "6/0 6/0 6/0 6/0 6/0:4"]
+    },
+    {
+      "id": "cromatico", "titulo": "Un dedo por traste", "grupo": "inicio", "dificultad": 1, "bpm": 60, "compas": 4, "unidad": 1,
+      "explicacion": "Índice en el traste uno, corazón en el dos, anular en el tres y meñique en el cuatro. Es el calentamiento de todos los guitarristas.",
+      "consejo": "No levantes un dedo hasta que suene el siguiente. Si el meñique no llega, hazlo en el traste cinco, donde los huecos son más pequeños.",
+      "compases": ["6/1 6/2 6/3 6/4", "5/1 5/2 5/3 5/4", "4/1 4/2 4/3 4/4", "3/1 3/2 3/3 3/4", "2/1 2/2 2/3 2/4", "1/1 1/2 1/3 1/4"]
+    },
+    {
+      "id": "cromatico-vuelta", "titulo": "Arriba y abajo", "grupo": "inicio", "dificultad": 2, "bpm": 65, "compas": 4, "unidad": 2,
+      "explicacion": "El ejercicio anterior en corcheas, de ida y vuelta y con púa alterna.",
+      "consejo": "Al bajar, ten los cuatro dedos puestos desde el principio y ve quitándolos de uno en uno.",
+      "compases": ["6/1 6/2 6/3 6/4 5/1 5/2 5/3 5/4", "4/1 4/2 4/3 4/4 3/1 3/2 3/3 3/4", "2/1 2/2 2/3 2/4 1/1 1/2 1/3 1/4", "1/4 1/3 1/2 1/1 2/4 2/3 2/2 2/1", "3/4 3/3 3/2 3/1 4/4 4/3 4/2 4/1", "5/4 5/3 5/2 5/1 6/4 6/3 6/2 6/1", "6/0:8"]
+    },
+    {
+      "id": "escalera", "titulo": "La escalera de Do", "grupo": "inicio", "dificultad": 1, "bpm": 70, "compas": 4, "unidad": 1,
+      "explicacion": "Do, re, mi, fa, sol, la, si, do, sin moverse de los tres primeros trastes. De aquí salen casi todas las melodías.",
+      "consejo": "Di el nombre de cada nota al tocarla: en una semana sabrás dónde están.",
+      "compases": ["5/3 4/0 4/2 4/3", "3/0 3/2 2/0 2/1", "2/1 2/0 3/2 3/0", "4/3 4/2 4/0 5/3", "5/3 4/2 3/0 2/1", "3/0 4/2 5/3:2"]
+    },
+    {
+      "id": "tarara", "titulo": "La Tarara", "grupo": "melodias", "dificultad": 1, "bpm": 92, "compas": 2, "unidad": 2, "popular": true, "cancion": "la-tarara",
+      "explicacion": "Los ocho primeros compases son la copla y los ocho últimos, el estribillo. Todo cabe en los tres primeros trastes.",
+      "consejo": "Cántala primero. Si la cantas a ritmo, la mano la encuentra sola.",
+      "compases": ["1/0 1/0 1/0 2/3", "1/1 1/0 2/3 2/1", "2/3:3 2/1", "1/0 2/3 2/1 2/0", "2/1:3 2/0", "2/3 2/1 2/0 3/2", "2/0:3 3/1", "4/2 4/2 4/2 4/2", "3/2:3 2/0", "2/1:2 2/0 3/2", "2/0:3 3/1", "4/2:2 4/2 4/2", "3/2:3 2/0", "2/1 2/3 1/0 1/1", "1/0:2 3/1:2", "3/2:2 -:2"]
+    },
+    {
+      "id": "muleros", "titulo": "Los cuatro muleros", "grupo": "melodias", "dificultad": 1, "bpm": 130, "compas": 3, "unidad": 2, "popular": true, "cancion": "los-cuatro-muleros",
+      "explicacion": "Una copla entera, en las cuerdas graves y centrales. Va de tres en tres, como el vals.",
+      "consejo": "El traste cuatro es para el meñique. Déjalo cerca de la cuerda desde el principio.",
+      "compases": ["4/0:2 4/0:2 5/0:2", "4/0:2 4/2:4", "4/4:2 4/4:4", "~:6", "4/0:2 4/0:2 5/0:2", "4/0:2 4/2:4", "4/4:2 4/4:4", "~:6", "4/2:2 4/4:2 3/0:2", "2/0:2 3/2:4", "4/4:2 4/2:2 4/4:2", "3/2:2 3/0:4", "4/4:2 4/0:2 4/2:2", "4/4:2 4/2:4", "4/2:2 4/0:2 4/2:2", "4/4:2 4/2:4", "4/2:2 4/0:4", "~:4 -:2"]
+    },
+    {
+      "id": "anda-jaleo", "titulo": "Anda, jaleo", "grupo": "melodias", "dificultad": 2, "bpm": 150, "compas": 3, "unidad": 2, "popular": true, "cancion": "anda-jaleo",
+      "explicacion": "La copla, el «anda, jaleo» y otra vez la copla. Fíjate en cómo cae siempre hacia Mi: es el color andaluz.",
+      "consejo": "Empieza al 50 % y apréndela de cuatro en cuatro compases con el bucle.",
+      "compases": ["1/0:2 1/0:2 1/0:2", "1/0:2 2/3:2 2/2:2", "2/3:2 2/0:2 2/1:2", "~:2 2/3:4", "1/0:6", "2/0:2 2/3:2 2/1:2", "2/0:2 3/1:2 3/2:2", "~:2 2/0:4", "2/1:6", "3/2:2 2/0:2 2/0:2", "3/1:2 4/2:4", "~:6", "1/1:2 1/0:3 2/3", "1/1:2 1/0:3 2/3", "1/1:2 1/0:4", "~:6", "1/0:2 1/0:2 1/0:2", "1/0:2 2/3:2 2/2:2", "2/3:2 2/0:2 2/1:2", "~:2 2/3:4", "1/0:6", "2/0:2 2/3:2 2/1:2", "2/0:2 3/1:2 3/2:2", "~:2 2/0:4", "2/1:6", "3/2:2 2/0:2 2/0:2", "3/1:2 4/2:4", "~:6"]
+    },
+    {
+      "id": "vito", "titulo": "El vito", "grupo": "melodias", "dificultad": 2, "bpm": 180, "compas": 3, "unidad": 2, "popular": true, "cancion": "el-vito",
+      "explicacion": "Cada frase se repite. La melodía arranca en el segundo pulso: cuenta «uno» y entra.",
+      "consejo": "El final de cada frase, Sol sostenido y Mi, es el sello del vito: déjalo sonar.",
+      "compases": ["-:2 1/0:2 1/0:2", "1/0:4 1/0:2", "1/0:4 2/3:2", "2/3:4 2/1:2", "~:2 2/0:2 2/1:2", "1/0:2 2/0:4", "2/1:2 3/2:4", "3/1:4 4/2:2", "-:2 1/0:2 1/0:2", "1/0:4 1/0:2", "1/0:4 2/3:2", "2/3:4 2/1:2", "~:2 2/0:2 2/1:2", "1/0:2 2/0:4", "2/1:2 3/2:4", "3/1:4 4/2:2", "-:2 4/2:2 3/1:2", "2/0:4 3/1:2", "-:2 3/2:2 2/0:2", "3/2:4 3/1:2", "-:2 3/2:2 2/0:2", "2/1:2 3/2:4", "2/0:2 3/0:4", "4/3:4 4/2:2", "-:2 4/2:2 3/1:2", "2/0:4 3/1:2", "-:2 3/2:2 2/0:2", "3/2:4 3/1:2", "-:2 3/2:2 2/0:2", "2/1:2 3/2:4", "2/0:2 3/0:4", "4/3:4 4/2:2"]
+    },
+    {
+      "id": "motor-de-mi", "titulo": "Motor en marcha", "grupo": "rock", "dificultad": 1, "bpm": 96, "compas": 4, "unidad": 2,
+      "explicacion": "Quintas de Mi, Sol y La. Los golpes marcados con «m» se apagan con el canto de la mano y los demás se dejan sonar.",
+      "consejo": "Para ir de Mi5 a Sol5 no deshagas la forma: desliza la mano entera.",
+      "compases": ["6/0+5/2m 6/0+5/2m 6/3+5/5:2 6/0+5/2m 6/0+5/2m 5/0+4/2:2", "6/0+5/2m 6/0+5/2m 6/3+5/5:2 6/2+5/4:2 6/0+5/2:2", "6/0+5/2m 6/0+5/2m 6/3+5/5:2 6/0+5/2m 6/0+5/2m 5/0+4/2:2", "6/3+5/5:2 6/2+5/4:2 6/0+5/2:4"]
+    },
+    {
+      "id": "cuesta-abajo", "titulo": "Cuesta abajo", "grupo": "rock", "dificultad": 2, "bpm": 92, "compas": 4, "unidad": 2,
+      "explicacion": "La pentatónica de Mi en lo más grave del mástil: cinco notas que siempre suenan bien juntas.",
+      "consejo": "Corazón en el traste dos y anular en el tres. El resto son cuerdas al aire: no las tapes.",
+      "compases": ["6/0:2 6/3 5/0 5/2:2 5/0 6/3", "6/0:2 6/3 5/0 5/2 4/0 4/2:2", "4/2:2 4/0 5/2 5/0:2 6/3 6/0", "6/3:2 5/0 6/3 6/0:4"]
+    },
+    {
+      "id": "quinto-piso", "titulo": "Quinto piso", "grupo": "rock", "dificultad": 2, "bpm": 88, "compas": 4, "unidad": 2,
+      "explicacion": "La pentatónica de La, en el traste cinco. Las notas unidas con un arco son ligados: solo se pulsa la primera y la otra la hace el dedo al caer o al soltarse.",
+      "consejo": "El índice manda en el traste cinco y el anular en el siete. En la nota que se estira, empuja con anular, corazón e índice a la vez.",
+      "compases": ["4/7:2 3/5 3/7h 3/5h 4/7 4/5:2", "5/7:2 4/5 4/7h 5/7:2 5/5:2", "4/7:2 3/5 3/7h 2/5:2 3/7:2b", "3/7 3/5h 4/7 4/5 4/7:4v"]
+    },
+    {
+      "id": "taller-mecanico", "titulo": "Taller mecánico", "grupo": "rock", "dificultad": 3, "bpm": 104, "compas": 4, "unidad": 2,
+      "explicacion": "Quintas apagadas y abiertas durante tres compases y, en el cuarto, un remate con ligados que baja por la pentatónica.",
+      "consejo": "Apréndete primero el remate solo, con el bucle puesto en el último compás.",
+      "compases": ["5/0+4/2m 5/0+4/2m 5/0+4/2:2 6/3+5/5:2 5/0+4/2m 5/0+4/2m", "5/5+4/7:2 5/3+4/5:2 5/0+4/2:4", "5/0+4/2m 5/0+4/2m 5/0+4/2:2 6/3+5/5:2 5/0+4/2m 5/0+4/2m", "3/2 3/0h 4/2 4/0h 5/3 5/0h 6/3:2"]
+    },
+    {
+      "id": "blues-doce", "titulo": "Doce compases en La", "grupo": "blues", "dificultad": 2, "bpm": 88, "compas": 4, "unidad": 3,
+      "explicacion": "La rueda del blues: cuatro compases de La, dos de Re, dos de La, uno de Mi, uno de Re, uno de La y uno de Mi para volver a empezar. Cada pulso se parte en largo-corto.",
+      "consejo": "Índice fijo en el traste dos; el anular entra y sale del cuatro.",
+      "compases": ["5/0+4/2:2 5/0+4/2 5/0+4/4:2 5/0+4/4 5/0+4/2:2 5/0+4/2 5/0+4/4:2 5/0+4/4", "5/0+4/2:2 5/0+4/2 5/0+4/4:2 5/0+4/4 5/0+4/2:2 5/0+4/2 5/0+4/4:2 5/0+4/4", "5/0+4/2:2 5/0+4/2 5/0+4/4:2 5/0+4/4 5/0+4/2:2 5/0+4/2 5/0+4/4:2 5/0+4/4", "5/0+4/2:2 5/0+4/2 5/0+4/4:2 5/0+4/4 5/0+4/2:2 5/0+4/2 5/0+4/4:2 5/0+4/4", "4/0+3/2:2 4/0+3/2 4/0+3/4:2 4/0+3/4 4/0+3/2:2 4/0+3/2 4/0+3/4:2 4/0+3/4", "4/0+3/2:2 4/0+3/2 4/0+3/4:2 4/0+3/4 4/0+3/2:2 4/0+3/2 4/0+3/4:2 4/0+3/4", "5/0+4/2:2 5/0+4/2 5/0+4/4:2 5/0+4/4 5/0+4/2:2 5/0+4/2 5/0+4/4:2 5/0+4/4", "5/0+4/2:2 5/0+4/2 5/0+4/4:2 5/0+4/4 5/0+4/2:2 5/0+4/2 5/0+4/4:2 5/0+4/4", "6/0+5/2:2 6/0+5/2 6/0+5/4:2 6/0+5/4 6/0+5/2:2 6/0+5/2 6/0+5/4:2 6/0+5/4", "4/0+3/2:2 4/0+3/2 4/0+3/4:2 4/0+3/4 4/0+3/2:2 4/0+3/2 4/0+3/4:2 4/0+3/4", "5/0+4/2:2 5/0+4/2 5/0+4/4:2 5/0+4/4 5/0+4/2:2 5/0+4/2 5/0+4/4:2 5/0+4/4", "6/0+5/2:2 6/0+5/2 6/0+5/4:2 6/0+5/4 6/0+5/2:2 6/0+5/2 6/0+5/4:2 6/0+5/4"]
+    },
+    {
+      "id": "blues-pregunta", "titulo": "Pregunta y respuesta", "grupo": "blues", "dificultad": 3, "bpm": 80, "compas": 4, "unidad": 3,
+      "explicacion": "Una frase que pregunta, un silencio y otra que contesta, en la pentatónica de La. El traste seis de la cuarta cuerda es la nota «blue».",
+      "consejo": "Los silencios valen tanto como las notas. Cántala antes de tocarla.",
+      "compases": ["4/7:2 3/5 3/7:2b 3/5 4/7:3v -:3", "-:6 2/5:2 3/7 3/5:2 4/7", "4/5:2 4/6 4/7:2 4/5 5/7:6v", "5/5:2 5/7h 4/5:2 4/7 4/7:6v"]
+    },
+    {
+      "id": "cadencia", "titulo": "La cadencia andaluza", "grupo": "flamenco", "dificultad": 1, "bpm": 100, "compas": 3, "unidad": 2,
+      "explicacion": "Lam, Sol, Fa y Mi, arpegiados. Pon el acorde entero y deja que los dedos de la mano derecha suban y bajen: pulgar, índice, corazón y anular.",
+      "consejo": "El Fa es el fácil: no hace falta cejilla. El último Mi se rasguea despacio con el pulgar.",
+      "compases": ["5/0 3/2 2/1 1/0 2/1 3/2", "6/3 3/0 2/0 1/3 2/0 3/0", "4/3 3/2 2/1 1/1 2/1 3/2", "6/0 3/1 2/0 1/0 2/0 3/1", "5/0 3/2 2/1 1/0 2/1 3/2", "6/3 3/0 2/0 1/3 2/0 3/0", "4/3 3/2 2/1 1/1 2/1 3/2", "6/0+5/2+4/2+3/1+2/0+1/0:6"]
+    },
+    {
+      "id": "escala-flamenca", "titulo": "La escala de Mi flamenco", "grupo": "flamenco", "dificultad": 1, "bpm": 80, "compas": 4, "unidad": 2,
+      "explicacion": "Mi, Fa, Sol sostenido, La, Si, Do, Re, Mi. El salto del Fa al Sol sostenido es lo que suena a Andalucía.",
+      "consejo": "Tócala con el pulgar apoyado, dejándolo caer sobre la cuerda siguiente.",
+      "compases": ["6/0:2 6/1:2 6/4:2 5/0:2", "5/2:2 5/3:2 4/0:2 4/2:2", "4/2:2 4/0:2 5/3:2 5/2:2", "5/0:2 6/4:2 6/1:2 6/0:2", "6/0:2 6/1 6/4 6/1:2 6/0:2"]
+    },
+    {
+      "id": "bajando-a-mi", "titulo": "Bajando a Mi", "grupo": "flamenco", "dificultad": 2, "bpm": 84, "compas": 4, "unidad": 2,
+      "explicacion": "Una falseta de ocho compases: la primera mitad canta en las cuerdas finas y la segunda alterna el bajo con la melodía, siguiendo Lam, Sol, Fa y Mi.",
+      "consejo": "Alterna índice y corazón en la melodía y deja los bajos para el pulgar.",
+      "compases": ["1/0:2 1/1 1/0 2/3:2 2/1:2", "2/3:2 2/1 2/0 2/1 2/0 3/2:2", "2/1:2 2/0 3/2 2/0 3/2 3/0:2", "3/2 2/0 3/2 3/0 3/1:4v", "5/0:2 2/1 2/0 2/1:2 1/0:2", "6/3:2 2/0 3/2 2/0:2 2/3:2", "4/3:2 3/2 2/1 3/2:2 2/1:2", "3/1:2 3/2 3/1 6/0+5/2+4/2+3/1+2/0+1/0:4"]
+    },
+    {
+      "id": "ligados-flamencos", "titulo": "Agua de noria", "grupo": "flamenco", "dificultad": 3, "bpm": 76, "compas": 4, "unidad": 2,
+      "explicacion": "Ligados de ida y vuelta, el adorno flamenco más agradecido: se pulsa una vez y suenan tres notas.",
+      "consejo": "Para soltar un ligado, tira de la cuerda un poco hacia abajo: que el dedo la pellizque al irse.",
+      "compases": ["1/0 1/1h 1/0h 2/3 2/1:2 5/0:2", "2/1 2/3h 2/1h 2/0 3/2:2 6/3:2", "3/2 2/1 3/2 3/0h 4/3:2 3/2:2", "3/1 3/2h 3/1h 4/2 6/0:4", "1/0 1/1h 1/0h 2/3 2/1 2/0 3/2:2", "3/0 3/2h 3/0h 4/3 4/2:2 6/0:2", "6/1:2 6/4 5/0 6/4 6/1 6/0:2", "6/0+5/2+4/2+3/1+2/0+1/0:8"]
+    }
+  ]
+}

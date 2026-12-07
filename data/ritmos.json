@@ -1,53 +1,158 @@
 {
+  "familias": [
+    { "id": "rasgueo", "nombre": "Rasgueos" },
+    { "id": "bajos", "nombre": "Bajos y arpegios" },
+    { "id": "rock", "nombre": "Rock" },
+    { "id": "rumba", "nombre": "Rumba" }
+  ],
   "ritmos": [
     {
-      "id": "negras", "nombre": "Abajo en negras", "compas": 4, "subdivision": 2, "bpm": 70, "acorde": "mim", "leccion": "rasgueos",
+      "id": "negras", "nombre": "Abajo en negras", "familia": "rasgueo", "compas": 4, "subdivision": 2, "bpm": 70, "acorde": "mim", "leccion": "rasgueos", "percusion": "basica",
       "pasos": ["abajo!", "-", "abajo", "-", "abajo", "-", "abajo", "-"],
-      "percusion": { "bombo": [0, 4], "caja": [2, 6], "charles": [0, 2, 4, 6] },
       "explicacion": "Un golpe hacia abajo en cada pulso. Cuenta en voz alta «uno, dos, tres, cuatro» y deja que la mano caiga desde la muñeca.",
       "consejo": "Aunque solo toques al bajar, la mano sube siempre entre golpe y golpe. Ese vaivén es la base de todos los demás ritmos."
     },
     {
-      "id": "pop", "nombre": "Pop 4/4", "compas": 4, "subdivision": 2, "bpm": 75, "acorde": "sol", "leccion": "rasgueos",
+      "id": "pop", "nombre": "Pop 4/4", "familia": "rasgueo", "compas": 4, "subdivision": 2, "bpm": 75, "acorde": "sol", "leccion": "rasgueos", "percusion": "pop",
       "pasos": ["abajo!", "-", "abajo", "arriba", "-", "arriba", "abajo", "arriba"],
-      "percusion": { "bombo": [0, 5], "caja": [2, 6], "charles": [0, 1, 2, 3, 4, 5, 6, 7] },
       "explicacion": "Abajo, abajo-arriba, arriba-abajo-arriba. Es el rasgueo más usado del pop y sirve para casi cualquier canción de cuatro tiempos.",
       "consejo": "En el tercer pulso la mano baja sin tocar. No la pares: pasa por el aire y recoge las cuerdas al subir."
     },
     {
-      "id": "balada", "nombre": "Balada", "compas": 4, "subdivision": 2, "bpm": 70, "acorde": "do", "leccion": "rasgueos",
-      "pasos": ["bajo!", "-", "abajo", "-", "abajo", "arriba", "abajo", "-"],
-      "percusion": { "bombo": [0, 4], "caja": [6], "charles": [0, 2, 4, 6] },
-      "explicacion": "Primero la cuerda grave del acorde sola y después rasgueos suaves: bajo, abajo, abajo-arriba, abajo.",
-      "consejo": "El bajo de Mi y Sol está en la sexta cuerda; el de La y Do, en la quinta; el de Re y Fa fácil, en la cuarta."
+      "id": "yeye", "nombre": "Pop de los sesenta", "familia": "rasgueo", "compas": 4, "subdivision": 2, "bpm": 90, "acorde": "sol", "leccion": "rasgueos", "percusion": "yeye",
+      "pasos": ["abajo", "-", "abajo!", "arriba", "abajo", "-", "abajo!", "arriba"],
+      "explicacion": "Abajo, abajo-arriba, abajo, abajo-arriba, con el acento en los pulsos dos y cuatro, donde suena la caja de la batería.",
+      "consejo": "Si cuesta acentuar el dos y el cuatro, da una palmada en esos pulsos antes de coger la guitarra."
     },
     {
-      "id": "vals", "nombre": "Vals 3/4", "compas": 3, "subdivision": 2, "bpm": 90, "acorde": "re", "leccion": "rasgueos",
+      "id": "rock-rasgueado", "nombre": "Rasgueo lleno", "familia": "rasgueo", "compas": 4, "subdivision": 2, "bpm": 95, "acorde": "sol", "leccion": "rasgueos", "percusion": "pop-fuerte",
+      "pasos": ["abajo!", "-", "abajo", "-", "abajo", "arriba", "abajo", "arriba"],
+      "explicacion": "Dos golpes tranquilos y luego cuatro corcheas: abajo, abajo, abajo-arriba, abajo-arriba. Es el de los estribillos en los que entra toda la banda.",
+      "consejo": "Guarda fuerza para el primer golpe y deja que los cuatro últimos salgan solos de la muñeca."
+    },
+    {
+      "id": "pop-golpe", "nombre": "Pop con golpe apagado", "familia": "rasgueo", "compas": 4, "subdivision": 2, "bpm": 85, "acorde": "sol", "leccion": "rumba", "percusion": "pop",
+      "pasos": ["abajo!", "-", "golpe", "arriba", "-", "arriba", "golpe", "-"],
+      "explicacion": "Suena en el uno, se apaga en el dos y vuelve a sonar al subir, antes y después del tres. El golpe apagado imita la caja de la batería.",
+      "consejo": "Apaga con el canto de la mano a la vez que bajas: es el mismo chasquido de la rumba."
+    },
+    {
+      "id": "disco", "nombre": "Disco a contratiempo", "familia": "rasgueo", "compas": 4, "subdivision": 2, "bpm": 80, "acorde": "mim", "leccion": "rumba", "percusion": "disco",
+      "pasos": ["golpe", "arriba!", "golpe", "arriba!", "golpe", "arriba!", "golpe", "arriba!"],
+      "explicacion": "La mano baja apagando en cada pulso y suena al subir, en la «y». Pam-chin, pam-chin.",
+      "consejo": "Sin soltar el acorde, afloja la mano izquierda al bajar y apriétala al subir."
+    },
+    {
+      "id": "vals", "nombre": "Vals 3/4", "familia": "rasgueo", "compas": 3, "subdivision": 2, "bpm": 90, "acorde": "re", "leccion": "rasgueos", "percusion": "vals",
       "pasos": ["bajo!", "-", "abajo", "-", "abajo", "-"],
-      "percusion": { "bombo": [0], "charles": [2, 4] },
       "explicacion": "Tres pulsos: la cuerda grave en el uno y dos rasgueos ligeros. Pum, chin, chin.",
       "consejo": "El uno pesa y los otros dos acompañan. Si te pierdes, rasguea abajo en los tres pulsos acentuando el primero."
     },
     {
-      "id": "rock", "nombre": "Rock con púa", "compas": 4, "subdivision": 2, "bpm": 90, "acorde": "mi5", "leccion": "rock",
+      "id": "dos", "nombre": "Dos por cuatro", "familia": "rasgueo", "compas": 2, "subdivision": 2, "bpm": 80, "acorde": "lam", "leccion": "rasgueos", "percusion": "dos",
+      "pasos": ["bajo!", "-", "abajo", "arriba"],
+      "explicacion": "Solo dos pulsos: la cuerda grave y un rasgueo abajo-arriba. Es el paso de muchas canciones populares.",
+      "consejo": "Piensa en caminar: pie, mano, pie, mano."
+    },
+    {
+      "id": "balada", "nombre": "Balada", "familia": "bajos", "compas": 4, "subdivision": 2, "bpm": 70, "acorde": "do", "leccion": "rasgueos", "percusion": "balada",
+      "pasos": ["bajo!", "-", "abajo", "-", "abajo", "arriba", "abajo", "-"],
+      "explicacion": "Primero la cuerda grave del acorde sola y después rasgueos suaves: bajo, abajo, abajo-arriba, abajo.",
+      "consejo": "El bajo de Mi y Sol está en la sexta cuerda; el de La y Do, en la quinta; el de Re y Fa fácil, en la cuarta."
+    },
+    {
+      "id": "bajo-alterno", "nombre": "Bajo alterno", "familia": "bajos", "compas": 4, "subdivision": 2, "bpm": 75, "acorde": "sol", "leccion": "rasgueos", "percusion": "pop-suave",
+      "pasos": ["bajo!", "-", "abajo", "arriba", "bajo2", "-", "abajo", "arriba"],
+      "explicacion": "Bajo, rasgueo, el otro bajo, rasgueo. La mano hace a la vez de bajista y de guitarrista.",
+      "consejo": "El segundo bajo es la cuerda de al lado: en Sol, sexta y quinta; en Do y La, quinta y cuarta; en Re, cuarta y tercera."
+    },
+    {
+      "id": "arpegio", "nombre": "Arpegio 4/4", "familia": "bajos", "compas": 4, "subdivision": 2, "bpm": 70, "acorde": "lam", "leccion": "rasgueos", "percusion": "balada",
+      "pasos": ["bajo!", "a3", "a2", "a3", "a1", "a3", "a2", "a3"],
+      "explicacion": "Las cuerdas una a una, sin púa: el pulgar toca el bajo; el índice, la tercera; el corazón, la segunda, y el anular, la primera. Los números dicen qué cuerda suena.",
+      "consejo": "Deja cada dedo apoyado cerca de su cuerda y no muevas la mano: solo se cierran los dedos."
+    },
+    {
+      "id": "arpegio-tres", "nombre": "Arpegio de vals", "familia": "bajos", "compas": 3, "subdivision": 2, "bpm": 80, "acorde": "lam", "leccion": "rasgueos", "percusion": "vals",
+      "pasos": ["bajo!", "a3", "a2", "a1", "a2", "a3"],
+      "explicacion": "Seis notas por compás: sube del bajo a la primera cuerda y vuelve a bajar.",
+      "consejo": "Que las notas se queden sonando unas encima de otras: no levantes la mano izquierda hasta el cambio."
+    },
+    {
+      "id": "rock", "nombre": "Rock con púa apagada", "familia": "rock", "compas": 4, "subdivision": 2, "bpm": 90, "acorde": "mi5", "leccion": "rock", "percusion": "rock",
       "pasos": ["abajo!", "mute", "mute", "mute", "abajo!", "mute", "mute", "mute"],
-      "percusion": { "bombo": [0, 4, 5], "caja": [2, 6], "charles": [0, 1, 2, 3, 4, 5, 6, 7] },
       "explicacion": "Ocho corcheas, todas hacia abajo. En las apagadas (palm mute) el canto de la mano derecha descansa junto al puente; en los acentos se levanta.",
       "consejo": "Si el sonido muere del todo, la mano está demasiado lejos del puente. Busca el punto en que todavía se reconoce la nota."
     },
     {
-      "id": "rumba-facil", "nombre": "Rumba para empezar", "compas": 4, "subdivision": 2, "bpm": 75, "acorde": "lam", "leccion": "rumba",
+      "id": "rock-abierto", "nombre": "Rock abierto", "familia": "rock", "compas": 4, "subdivision": 2, "bpm": 95, "acorde": "la5", "leccion": "rock", "percusion": "rock",
+      "pasos": ["abajo!", "abajo", "abajo!", "abajo", "abajo!", "abajo", "abajo!", "abajo"],
+      "explicacion": "Las mismas ocho corcheas hacia abajo, pero sin apagar: es el estribillo, cuando todo suena a la vez.",
+      "consejo": "Golpe corto y muñeca suelta. Si el antebrazo se cansa, baja la velocidad."
+    },
+    {
+      "id": "rock-apagado", "nombre": "Púa apagada con balanceo", "familia": "rock", "compas": 4, "subdivision": 2, "bpm": 95, "acorde": "la5", "leccion": "rock", "percusion": "shuffle", "swing": 1,
+      "pasos": ["mute!", "mute", "mute", "mute", "mute!", "mute", "mute", "mute"],
+      "explicacion": "Todo apagado con el canto de la mano y con balanceo: la primera corchea de cada pulso dura el doble que la segunda. Taaa-ta, taaa-ta.",
+      "consejo": "Dilo en voz alta antes de tocarlo. El balanceo se aprende con la boca y luego baja a la mano."
+    },
+    {
+      "id": "rock-shuffle", "nombre": "Rock con balanceo", "familia": "rock", "compas": 4, "subdivision": 2, "bpm": 95, "acorde": "la5", "leccion": "rock", "percusion": "shuffle", "swing": 1,
+      "pasos": ["mute", "mute", "abajo!", "mute", "mute", "mute", "abajo!", "mute"],
+      "explicacion": "El balanceo del rock de toda la vida: apagado en el uno y el tres, abierto en el dos y el cuatro. Las corcheas van en largo-corto.",
+      "consejo": "Si suena cuadrado, es que las corcheas te salen iguales: exagera la larga."
+    },
+    {
+      "id": "rock-cortado", "nombre": "Rock cortado", "familia": "rock", "compas": 4, "subdivision": 2, "bpm": 95, "acorde": "lam", "leccion": "rumba", "percusion": "rapida",
+      "pasos": ["abajo!", "abajo", "golpe", "-", "abajo!", "abajo", "golpe", "-"],
+      "explicacion": "Dos golpes seguidos y un corte seco. El silencio también se toca: da tanta fuerza como los golpes.",
+      "consejo": "El corte llega con las dos manos: la derecha se apoya y la izquierda afloja."
+    },
+    {
+      "id": "rumba-facil", "nombre": "Rumba para empezar", "familia": "rumba", "compas": 4, "subdivision": 2, "bpm": 75, "acorde": "lam", "leccion": "rumba", "percusion": "rumba",
       "pasos": ["abajo!", "-", "golpe", "arriba", "abajo", "-", "golpe", "arriba"],
-      "percusion": { "cajonGrave": [0, 3, 4], "cajonAgudo": [2, 6], "palmas": [2, 6] },
       "explicacion": "La rumba con sitio para respirar: abajo, golpe-arriba, abajo, golpe-arriba. El golpe cae en los pulsos dos y cuatro.",
       "consejo": "El golpe apagado es un rasgueo en el que la palma aterriza sobre las cuerdas al mismo tiempo que los dedos: suena «chas», sin nota."
     },
     {
-      "id": "rumba", "nombre": "Rumba flamenca", "compas": 4, "subdivision": 2, "bpm": 85, "acorde": "lam", "leccion": "rumba",
+      "id": "ventilador", "nombre": "Rumba ventilador", "familia": "rumba", "compas": 4, "subdivision": 2, "bpm": 85, "acorde": "lam", "leccion": "rumba", "percusion": "rumba",
       "pasos": ["abajo!", "arriba", "golpe", "arriba", "abajo!", "arriba", "golpe", "arriba"],
-      "percusion": { "cajonGrave": [0, 3, 4], "cajonAgudo": [2, 6, 7], "palmas": [1, 2, 5, 6] },
-      "explicacion": "Ocho corcheas sin parar: abajo-arriba, golpe-arriba, y otra vez. La mano es un péndulo y el golpe apagado marca los pulsos dos y cuatro.",
-      "consejo": "Di «ta-ca chas-ca» mientras tocas. Empieza muy lento: lo que da el aire flamenco es que el golpe caiga siempre en su sitio, no la velocidad."
+      "explicacion": "Ocho corcheas sin parar: abajo-arriba, golpe-arriba, y otra vez. La mano es un péndulo y apaga dos veces por compás, como en la rumba catalana.",
+      "consejo": "Di «ta-ca chas-ca» mientras tocas. Empieza muy lento: lo que da el aire es que el golpe caiga siempre en su sitio, no la velocidad."
+    },
+    {
+      "id": "rumba", "nombre": "Rumba flamenca", "familia": "rumba", "compas": 4, "subdivision": 2, "bpm": 85, "acorde": "lam", "leccion": "rumba", "percusion": "rumba",
+      "pasos": ["abajo!", "arriba", "abajo", "arriba!", "golpe", "arriba", "abajo!", "arriba"],
+      "explicacion": "Ocho golpes con los acentos repartidos en tres, tres y dos: uno-dos-tres, uno-dos-tres, uno-dos. El chasquido apagado cae en el tercer pulso.",
+      "consejo": "Cuenta «UN-dos-tres, UN-dos-tres, UN-dos» acentuando el uno. La mano no deja de subir y bajar."
+    },
+    {
+      "id": "rumba-remate", "nombre": "Rumba con remate", "familia": "rumba", "compas": 4, "subdivision": 2, "bpm": 80, "acorde": "lam", "leccion": "rumba", "percusion": "rumba",
+      "pasos": ["abajo!", "arriba", "abajo", "arriba!", "golpe", "arriba", "abajo!", "arriba", "abajo!", "arriba", "abajo", "arriba!", "golpe", "arriba", "remate!", "-"],
+      "explicacion": "Dos compases: el primero es la rumba flamenca y el segundo se cierra con un remate, un abanico de dedos que cae uno detrás de otro sobre las cuerdas.",
+      "consejo": "Para el remate, cierra el puño y abre los dedos de uno en uno: meñique, anular, corazón, índice."
     }
+  ],
+  "percusiones": [
+    { "id": "basica", "compas": 4, "golpes": { "bombo": [0, 8], "caja": [4, 12], "charles": [0, 4, 8, 12] }, "redoble": { "bombo": [8], "caja": [12, 14] }, "plato": "plato", "golpeFinal": ["bombo", "plato"] },
+    { "id": "pop", "compas": 4, "golpes": { "bombo": [0, 8, 10], "caja": [4, 12], "charles": [0, "2-", 4, "6-", 8, "10-", 12, "14-"] }, "redoble": { "bombo": [8], "caja": [8, 10, 12, 13], "tomAgudo": [14], "tomGrave": [15] }, "plato": "plato", "golpeFinal": ["bombo", "plato"] },
+    { "id": "pop-suave", "compas": 4, "golpes": { "bombo": ["0", "8-"], "aro": [4, 12], "charles": ["0-", "4-", "8-", "12-"] }, "redoble": { "aro": [8, 12, 14], "bombo": [10] }, "plato": "ride", "golpeFinal": ["bombo", "ride"] },
+    { "id": "pop-fuerte", "compas": 4, "golpes": { "bombo": ["0!", 6, 8, 10], "caja": ["4!", "12!"], "charlesAbierto": [0, 2, 4, 6, 8, 10, 12, 14], "pandereta": [4, 12] }, "redoble": { "caja": ["8", "9-", "10", "11-", "12!"], "tomAgudo": [13], "tomGrave": [14, "15!"] }, "plato": "plato", "golpeFinal": ["bombo", "caja", "plato"] },
+    { "id": "yeye", "compas": 4, "golpes": { "bombo": [0, 6, 8], "caja": ["4!", "12!", "14-"], "charles": [0, 2, 4, 6, 8, 10, 12, 14], "pandereta": [4, 12] }, "redoble": { "caja": [8, 9, 10, 11, 12, 14], "tomGrave": [13, 15] }, "plato": "plato", "golpeFinal": ["bombo", "plato"] },
+    { "id": "pandereta", "compas": 4, "golpes": { "pandereta": ["0-", 4, "8-", 12], "bombo": ["0-", "8-"] }, "redoble": { "pandereta": [8, 10, 12, 14] }, "plato": "ride", "golpeFinal": ["pandereta"] },
+    { "id": "balada", "compas": 4, "golpes": { "bombo": [0, 8], "aro": [12], "charles": ["0-", "4-", "8-", "12-"] }, "redoble": { "bombo": [8], "aro": [12], "tomGrave": ["14-"] }, "plato": "ride", "golpeFinal": ["bombo", "ride"] },
+    { "id": "balada-fuerte", "compas": 4, "golpes": { "bombo": [0, 8, "10-"], "caja": [4, 12], "ride": [0, "2-", 4, "6-", 8, "10-", 12, "14-"] }, "redoble": { "bombo": [8], "caja": [10, 12], "tomAgudo": [13, 14], "tomGrave": [15] }, "plato": "plato", "golpeFinal": ["bombo", "plato"] },
+    { "id": "rock", "compas": 4, "golpes": { "bombo": ["0!", 8, 10], "caja": ["4!", "12!"], "charles": [0, 2, 4, 6, 8, 10, 12, 14] }, "redoble": { "bombo": [8], "caja": [8, 9, 10, 11], "tomAgudo": [12, 13], "tomGrave": [14, 15] }, "plato": "plato", "golpeFinal": ["bombo", "caja", "plato"] },
+    { "id": "rock-fuerte", "compas": 4, "golpes": { "bombo": ["0!", 2, 8, 10], "caja": ["4!", "12!"], "charlesAbierto": [0, 4, 8, 12] }, "redoble": { "bombo": [8], "caja": ["8!", "9", "10!", "11"], "tomAgudo": ["12!", 13], "tomGrave": ["14!", "15!"] }, "plato": "plato", "golpeFinal": ["bombo", "caja", "plato"] },
+    { "id": "rapida", "compas": 4, "golpes": { "bombo": [0, 8, 10], "caja": ["4!", "12!"], "charles": [0, 4, 8, 12] }, "redoble": { "caja": [8, 10, 12, 14], "tomGrave": [12, 14] }, "plato": "plato", "golpeFinal": ["bombo", "caja", "plato"] },
+    { "id": "shuffle", "compas": 4, "golpes": {"bombo": ["0!", 8], "caja": ["4!", "12!"], "charles": [0, "2-", 4, "6-", 8, "10-", 12, "14-"]}, "redoble": {"bombo": [8], "caja": [8, 10, "12!"], "tomGrave": [14]}, "plato": "plato", "golpeFinal": ["bombo", "caja", "plato"] },
+    { "id": "disco", "compas": 4, "golpes": {"bombo": [0, 4, 8, 12], "caja": [2, 6, 10, 14], "charles": ["0-", "4-", "8-", "12-"]}, "redoble": {"bombo": [8, 12], "caja": [8, 10, 12, 13, 14, 15]}, "plato": "plato", "golpeFinal": ["bombo", "plato"] },
+    { "id": "latina", "compas": 4, "golpes": { "bombo": [0, 6, 8], "caja": [4, 12], "charles": [0, 2, 4, 6, 8, 10, 12, 14], "aro": ["3-", "10-"], "pandereta": ["2-", "6-", "10-", "14-"] }, "redoble": { "bombo": [8], "caja": [10, 12], "tomAgudo": [13, 14], "tomGrave": [15] }, "plato": "plato", "golpeFinal": ["bombo", "plato"] },
+    { "id": "rumba", "compas": 4, "golpes": { "cajonGrave": [0, 6], "cajonAgudo": ["2-", 4, "10-", "12!", "14-"], "palmas": [4, 12], "palmasSordas": ["2-", "6-", "10-", "14-"] }, "redoble": { "cajonGrave": [8], "cajonAgudo": [9, 10, 11, "12!"], "palmas": [10, 12] }, "plato": "palmas", "golpeFinal": ["cajonGrave", "palmas"] },
+    { "id": "rumba-fuerte", "compas": 4, "golpes": { "cajonGrave": ["0!", 6, "8-"], "cajonAgudo": ["2-", "4!", 7, "10-", "12!", 14], "palmas": ["4!", 6, "12!", 14], "palmasSordas": [2, 10], "bombo": [0, 8] }, "redoble": { "cajonGrave": [8], "cajonAgudo": [9, 10, 11, "12!", 14], "palmas": [10, 12, 13, 14] }, "plato": "palmas", "golpeFinal": ["cajonGrave", "cajonAgudo", "palmas"] },
+    { "id": "palmas", "compas": 4, "golpes": { "palmasSordas": [2, 4, 6, 10, 12, 14] }, "redoble": { "palmas": [8, 10, 12] }, "plato": "palmas", "golpeFinal": ["palmas"] },
+    { "id": "vals", "compas": 3, "golpes": { "bombo": [0], "charles": [4, 8] }, "redoble": { "bombo": [0, 4], "caja": [8, 10] }, "redobleDesde": 0, "plato": "ride", "golpeFinal": ["bombo", "ride"] },
+    { "id": "popular-tres", "compas": 3, "golpes": { "pandereta": ["0!", 4, 8], "palmasSordas": ["4-", "8-"], "bombo": [0] }, "redoble": { "pandereta": [0, 2, 4, 6, 8, 10] }, "redobleDesde": 0, "plato": "palmas", "golpeFinal": ["pandereta", "palmas"] },
+    { "id": "dos", "compas": 2, "golpes": { "pandereta": ["0!", 4, "6-"], "bombo": [0] }, "redoble": { "pandereta": [0, 2, 4, 5, 6, 7] }, "redobleDesde": 0, "plato": "palmas", "golpeFinal": ["pandereta", "palmas"] }
   ]
 }
