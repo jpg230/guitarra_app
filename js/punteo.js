@@ -71,7 +71,6 @@ export class Punteo {
   programar() {
     const ctx = audio.contexto();
     const limite = ctx.currentTime + (document.hidden ? 1.6 : ADELANTO);
-    if (this.t < ctx.currentTime - 0.5) { this.t = ctx.currentTime + 0.05; this.tramos.push({ t: this.t, p: this.p, porPulso: 60 / (this.bpm * this.velocidad) }); }
     while (!this.acabado) {
       const dur = 60 / (this.bpm * this.velocidad);
       if (this.porContar > 0) {
@@ -86,7 +85,10 @@ export class Punteo {
       if (!this.tramos.length) { this.tramos.push({ t: this.t, p: this.p, porPulso: dur }); this.cola.push({ t: this.t, empieza: true }); }
       const nota = this.notas[this.k];
       const sig = Math.min(nota?.t ?? Infinity, this.metro, this.hasta);
-      if (this.t + (sig - this.p) * dur >= limite) return;
+      const cuando = this.t + (sig - this.p) * dur;
+      if (cuando >= limite) return;
+      // Si lo que toca iba a sonar hace rato (móvil dormido), se sigue desde aquí en vez de soltarlo todo de golpe.
+      if (cuando < ctx.currentTime - 0.5) { this.t += ctx.currentTime + 0.05 - cuando; this.tramos.push({ t: this.t, p: this.p, porPulso: dur }); }
       this.avanzar(sig);
       if (sig >= this.hasta - 1e-6) {
         if (!this.repetir) { this.acabado = true; this.cola.push({ t: this.t, fin: true }); return; }

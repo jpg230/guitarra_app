@@ -45,6 +45,18 @@ test('velocidad de 25 a 120 %, bucle y entrenador', async ({ page }) => {
   await page.locator('#jugar').click();
 });
 
+test('a tempo muy lento no se atasca', async ({ page }) => {
+  await abrir(page, '#/riff/motor-de-mi');
+  for (let n = 0; n < 30 && await page.locator('#lento').isEnabled(); n++) await page.locator('#lento').click();
+  await page.locator('#cuenta').uncheck();
+  await page.locator('#jugar').click();
+  // Al 25 % son 24 pulsos por minuto: en ocho segundos tienen que pasar tres.
+  await page.waitForTimeout(9000);
+  await expect(page.locator('.t-nota.suena')).not.toHaveCount(0);
+  const k = await page.locator('.t-nota.suena').first().getAttribute('data-k');
+  expect(Number(k)).toBeGreaterThanOrEqual(4);
+});
+
 test('tablatura importada: suena y enlaza con el fragmento de la grabación', async ({ page }) => {
   await falsoYouTube(page);
   const id = await guardarCancion(page);
