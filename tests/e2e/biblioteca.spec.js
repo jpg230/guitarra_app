@@ -166,12 +166,12 @@ test('acompañamiento de una canción propia', async ({ page }) => {
 });
 
 test('el acompañamiento muy lento no se atasca', async ({ page }) => {
-  await guardarCancion(page, 'Lenta
+  await guardarCancion(page, `Lenta
 
 Tempo: 40
 
 [Intro]
-Lam Sol Fa Mi');
+Lam Sol Fa Mi`);
   await page.getByRole('link', { name: 'Acompañamiento' }).click();
   for (let n = 0; n < 12 && await page.locator('#lento').isEnabled(); n++) await page.locator('#lento').click();
   await page.locator('.opciones summary').click();
