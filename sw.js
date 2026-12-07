@@ -1,5 +1,5 @@
 // Funcionamiento sin conexión. El despliegue sustituye la versión por el identificador del commit.
-const VERSION = 'fd5f8a5646';
+const VERSION = '0c132f9b5e';
 const CACHE = `guitarra-${VERSION}`;
 const ARCHIVOS = [
   './', 'index.html', 'manifest.webmanifest', 'css/estilos.css', 'fonts/bricolage.woff2',
