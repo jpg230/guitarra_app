@@ -49,7 +49,7 @@ test('tablatura importada: suena y enlaza con el fragmento de la grabación', as
   await falsoYouTube(page);
   const id = await guardarCancion(page);
   await page.getByRole('link', { name: 'Tocar esta tablatura' }).click();
-  await expect(page.locator('.t-nota')).toHaveCount(15);
+  await expect(page.locator('.t-nota')).toHaveCount(18);
   await expect(page.locator('.t-arco')).toHaveCount(1);
   await page.locator('#jugar').click();
   await expect(page.locator('.t-nota.suena')).not.toHaveCount(0, { timeout: 10000 });

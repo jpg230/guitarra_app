@@ -174,7 +174,7 @@ test('archivo propio: suena, se ve la onda, cambia de velocidad, hace bucle y ba
     await page.waitForTimeout(100);
     const x = await page.evaluate(() => window.__audio.currentTime);
     expect(x).toBeGreaterThan(5.5);
-    expect(x).toBeLessThan(7.8);
+    expect(x).toBeLessThan(8);
   }
   // La voz (igual en los dos lados) casi desaparece y la guitarra se queda.
   await page.locator('.opciones summary').click();

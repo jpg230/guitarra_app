@@ -369,7 +369,7 @@ function tocador(cont, datos, obra, otraFuente) {
     };
     cv.onpointerup = (e) => {
       if (x0 !== null && !movido) ir(tiempo(e.clientX));
-      if (movido) { guardar(); ir(ficha.bucle.a); }
+      if (movido) { guardar(); ir(ficha.bucle.a); aRepetir(); }
       x0 = null;
       pintarOnda();
     };
@@ -448,6 +448,7 @@ function tocador(cont, datos, obra, otraFuente) {
     ficha.bucle = { a: ficha.bucle.a ?? 0, b: t };
     pintarBucle();
     guardar();
+    aRepetir();
   };
   $('#sin-bucle').onclick = () => { ficha.bucle = { a: null, b: null }; pintarBucle(); guardar(); };
   $('#seccion').onclick = () => {
@@ -456,8 +457,11 @@ function tocador(cont, datos, obra, otraFuente) {
     ficha.bucle = { a: secciones[n].t, b: secciones[n + 1]?.t ?? (duracion || secciones[n].t + 20) };
     pintarBucle();
     guardar();
+    aRepetir();
     avisar(`Se repite «${secciones[n].nombre}».`);
   };
+  // Marcando tiempos no se repite nada: quien elige un fragmento quiere tocarlo.
+  function aRepetir() { if (modo === 'marcar') { modo = 'tocar'; pintarModo(); } }
   const alElegirModo = (e) => {
     const b = e.target.closest('button[data-modo]');
     if (!b) return;

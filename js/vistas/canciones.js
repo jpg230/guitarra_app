@@ -67,6 +67,7 @@ export function unaCancion(cont, datos, id) {
   cont.innerHTML = cabecera(esc(c.titulo), { volver: '#/canciones', sub: esc(c.interprete) }) + `
     <a class="boton principal enorme" href="#/tocar/${id}" id="tocar">${icono('tocar')}Tocar con acompañamiento</a>
     <a class="boton grande ancho" href="#/original/${id}" id="original">${icono('disco')}Tocar con la canción original</a>
+    ${datos.riffs.filter((r) => r.cancion === id).map((r) => `<a class="boton grande ancho" href="#/riff/${r.id}">${icono('punteo')}Aprender la melodía</a>`).join('')}
     <dl class="ficha">
       <div><dt>Dificultad</dt><dd>${puntos(c.dificultad)}</dd></div>
       <div><dt>Tempo</dt><dd>${c.bpm} BPM</dd></div>
