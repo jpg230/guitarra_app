@@ -86,13 +86,12 @@ export class Reproductor {
   programar() {
     const ahora = audio.contexto().currentTime;
     const limite = ahora + (document.hidden ? ADELANTO_OCULTA : ADELANTO);
-    // Tras una pausa larga (pantalla bloqueada) se retoma sin amontonar golpes.
-    if (this.tiempo < ahora - 0.5) this.tiempo = ahora + 0.05;
     while (!this.fin) {
       const c = this.compases[this.compas];
       const dur = this.duracionPulso(c);
       if (this.porContar > 0) {
         if (this.tiempo >= limite) return;
+        if (this.tiempo < ahora - 0.5) this.tiempo = ahora + 0.05;
         const n = c.pulsos - this.porContar + 1;
         audio.clic(this.tiempo, n === 1);
         this.cola.push({ t: this.tiempo, cuenta: n });
@@ -101,8 +100,10 @@ export class Reproductor {
         continue;
       }
       const e = this.eventos[this.k];
-      const t = this.tiempo + ((e ? e.b : c.pulsos) - this.b) * dur;
+      let t = this.tiempo + ((e ? e.b : c.pulsos) - this.b) * dur;
       if (t >= limite) return;
+      // Tras una pausa larga (pantalla bloqueada) se retoma sin amontonar golpes.
+      if (t < ahora - 0.5) t = ahora + 0.05;
       this.tiempo = t;
       if (e) {
         this.b = e.b;

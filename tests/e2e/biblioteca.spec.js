@@ -165,6 +165,22 @@ test('acompañamiento de una canción propia', async ({ page }) => {
   await expect(page.locator('.tocar')).toHaveAttribute('data-estado', 'parado');
 });
 
+test('el acompañamiento muy lento no se atasca', async ({ page }) => {
+  await guardarCancion(page, 'Lenta
+
+Tempo: 40
+
+[Intro]
+Lam Sol Fa Mi');
+  await page.getByRole('link', { name: 'Acompañamiento' }).click();
+  for (let n = 0; n < 12 && await page.locator('#lento').isEnabled(); n++) await page.locator('#lento').click();
+  await page.locator('.opciones summary').click();
+  await page.getByLabel('Cuenta previa').uncheck();
+  await page.locator('#jugar').click();
+  // 20 pulsos por minuto: el segundo compás entra a los doce segundos.
+  await expect(page.locator('#acorde')).toContainText('Sol', { timeout: 16000 });
+});
+
 test('exportar e importar la biblioteca', async ({ page, browser }, info) => {
   const id = await guardarCancion(page);
   await abrir(page, '#/canciones');
