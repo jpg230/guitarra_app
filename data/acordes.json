@@ -1,0 +1,136 @@
+{
+  "grupos": [
+    { "id": "basicos", "nombre": "Básicos", "descripcion": "Los ocho primeros. Con ellos ya se tocan canciones enteras." },
+    { "id": "fa-sim", "nombre": "Fa y Sim", "descripcion": "Primero la versión fácil; la de cejilla, cuando la mano tenga fuerza." },
+    { "id": "septimas", "nombre": "Séptimas", "descripcion": "Dan tensión y piden volver al acorde principal." },
+    { "id": "quintas", "nombre": "Quintas", "descripcion": "Los power chords del rock: dos o tres cuerdas y nada más." }
+  ],
+  "acordes": [
+    {
+      "id": "mim", "nombre": "Mim", "americano": "Em", "grupo": "basicos", "notas": ["E", "G", "B"],
+      "trastes": [0, 2, 2, 0, 0, 0], "dedos": [0, 2, 3, 0, 0, 0],
+      "colocacion": "Corazón y anular juntos en el segundo traste, en la quinta y la cuarta cuerda. Suenan las seis cuerdas, así que rasguea sin miedo.",
+      "errores": ["Si la tercera cuerda no suena, el anular está tumbado y la roza: levanta los nudillos.", "El pulgar va detrás del mástil, a la altura del corazón, no asomando por arriba."]
+    },
+    {
+      "id": "lam", "nombre": "Lam", "americano": "Am", "grupo": "basicos", "notas": ["A", "C", "E"],
+      "trastes": [-1, 0, 2, 2, 1, 0], "dedos": [0, 0, 2, 3, 1, 0],
+      "colocacion": "Índice en el primer traste de la segunda cuerda; corazón y anular en el segundo traste de la cuarta y la tercera. Rasguea desde la quinta cuerda.",
+      "errores": ["Si la primera cuerda se apaga, el índice está demasiado tumbado: apóyalo de punta.", "Evita la sexta cuerda: puedes rozarla con la punta del pulgar para que no suene."]
+    },
+    {
+      "id": "mi", "nombre": "Mi", "americano": "E", "grupo": "basicos", "notas": ["E", "G#", "B"],
+      "trastes": [0, 2, 2, 1, 0, 0], "dedos": [0, 2, 3, 1, 0, 0],
+      "colocacion": "Es la misma forma que Lam, una cuerda más arriba: índice en la tercera cuerda, corazón en la quinta y anular en la cuarta. Suenan las seis.",
+      "errores": ["Si la tercera cuerda zumba, acerca el índice al traste metálico.", "No aprietes todos los dedos a la vez: pon los tres juntos y ajusta uno a uno."]
+    },
+    {
+      "id": "la", "nombre": "La", "americano": "A", "grupo": "basicos", "notas": ["A", "C#", "E"],
+      "trastes": [-1, 0, 2, 2, 2, 0], "dedos": [0, 0, 1, 2, 3, 0],
+      "colocacion": "Los tres dedos en fila en el segundo traste: cuarta, tercera y segunda cuerda. Aprieta los dedos entre sí para que quepan.",
+      "errores": ["El índice queda lejos del traste y zumba: empuja toda la fila hacia delante.", "Si la primera cuerda no suena, el anular la está tapando por debajo."]
+    },
+    {
+      "id": "re", "nombre": "Re", "americano": "D", "grupo": "basicos", "notas": ["D", "F#", "A"],
+      "trastes": [-1, -1, 0, 2, 3, 2], "dedos": [0, 0, 0, 1, 3, 2],
+      "colocacion": "Forma un triángulo: índice en la tercera cuerda y corazón en la primera, los dos en el segundo traste; anular en el tercer traste de la segunda. Rasguea solo las cuatro cuerdas de abajo.",
+      "errores": ["El anular suele apagar la primera cuerda: arquéalo más.", "Apunta el rasgueo a la cuarta cuerda; las dos graves no se tocan."]
+    },
+    {
+      "id": "rem", "nombre": "Rem", "americano": "Dm", "grupo": "basicos", "notas": ["D", "F", "A"],
+      "trastes": [-1, -1, 0, 2, 3, 1], "dedos": [0, 0, 0, 2, 3, 1],
+      "colocacion": "Índice en el primer traste de la primera cuerda, corazón en el segundo de la tercera y anular en el tercero de la segunda.",
+      "errores": ["Si la primera cuerda zumba, el índice está lejos del traste.", "La muñeca hacia fuera ayuda a que el anular no toque la primera cuerda."]
+    },
+    {
+      "id": "do", "nombre": "Do", "americano": "C", "grupo": "basicos", "notas": ["C", "E", "G"],
+      "trastes": [-1, 3, 2, 0, 1, 0], "dedos": [0, 3, 2, 0, 1, 0],
+      "colocacion": "Una escalera: anular en el tercer traste de la quinta cuerda, corazón en el segundo de la cuarta e índice en el primero de la segunda. Desde Lam solo se mueve el anular.",
+      "errores": ["La tercera cuerda al aire se apaga con el corazón: levántalo de punta.", "Si cuesta estirar, baja el pulgar por detrás del mástil."]
+    },
+    {
+      "id": "sol", "nombre": "Sol", "americano": "G", "grupo": "basicos", "notas": ["G", "B", "D"],
+      "trastes": [3, 2, 0, 0, 0, 3], "dedos": [2, 1, 0, 0, 0, 3],
+      "colocacion": "Corazón en el tercer traste de la sexta cuerda, índice en el segundo de la quinta y anular en el tercero de la primera. La mano abraza el mástil.",
+      "errores": ["El corazón tumbado apaga la quinta cuerda: apóyalo de punta.", "Si el anular no llega a la primera, adelanta el codo y despega la palma."]
+    },
+    {
+      "id": "fa-facil", "nombre": "Fa fácil", "americano": "Fmaj7", "grupo": "fa-sim", "notas": ["F", "A", "C", "E"], "conCejilla": "fa",
+      "trastes": [-1, -1, 3, 2, 1, 0], "dedos": [0, 0, 3, 2, 1, 0],
+      "colocacion": "La escalera de Do bajada una cuerda: anular en la cuarta, corazón en la tercera e índice en la segunda. La primera suena al aire (técnicamente es un Fa con séptima mayor) y sirve en todas las canciones de la aplicación.",
+      "errores": ["No toques las dos cuerdas graves.", "Si la primera cuerda se apaga, el índice está tumbado."]
+    },
+    {
+      "id": "fa", "nombre": "Fa", "americano": "F", "grupo": "fa-sim", "notas": ["F", "A", "C"],
+      "trastes": [1, 3, 3, 2, 1, 1], "dedos": [1, 3, 4, 2, 1, 1], "cejilla": { "traste": 1, "desde": 6, "hasta": 1, "dedo": 1 },
+      "colocacion": "El índice pisa las seis cuerdas del primer traste, girado un poco hacia su lado duro. Los otros tres dedos hacen la forma de Mi. Pega el codo al cuerpo: la fuerza viene del brazo.",
+      "errores": ["Si suena apagado, acerca el índice al traste y gíralo hacia el pulgar.", "No aprietes más de la cuenta: cinco segundos, suelta y repite. A todo el mundo le lleva semanas.", "El pulgar, bajo y detrás del índice, hace de pinza."]
+    },
+    {
+      "id": "sim-facil", "nombre": "Sim fácil", "americano": "Bm", "grupo": "fa-sim", "notas": ["B", "D", "F#"], "conCejilla": "sim",
+      "trastes": [-1, -1, 4, 4, 3, 2], "dedos": [0, 0, 3, 4, 2, 1],
+      "colocacion": "Sim sin cejilla: índice en el segundo traste de la primera cuerda, corazón en el tercero de la segunda, y anular y meñique en el cuarto de la cuarta y la tercera. Solo suenan las cuatro cuerdas finas.",
+      "errores": ["El meñique es débil y zumba: pégalo al traste.", "No rasguees las dos cuerdas graves."]
+    },
+    {
+      "id": "sim", "nombre": "Sim", "americano": "Bm", "grupo": "fa-sim", "notas": ["B", "D", "F#"],
+      "trastes": [-1, 2, 4, 4, 3, 2], "dedos": [0, 1, 3, 4, 2, 1], "cejilla": { "traste": 2, "desde": 5, "hasta": 1, "dedo": 1 },
+      "colocacion": "Cejilla con el índice en el segundo traste, de la quinta a la primera cuerda. Los otros tres dedos hacen la forma de Lam dos trastes más arriba.",
+      "errores": ["La primera cuerda suele quedar floja: comprueba que el índice llega hasta abajo.", "Apaga la sexta con la punta del índice."]
+    },
+    {
+      "id": "mi7", "nombre": "Mi7", "americano": "E7", "grupo": "septimas", "notas": ["E", "G#", "B", "D"],
+      "trastes": [0, 2, 0, 1, 0, 0], "dedos": [0, 2, 0, 1, 0, 0],
+      "colocacion": "Es Mi quitando el anular: la cuarta cuerda queda al aire.",
+      "errores": ["El corazón no debe rozar la cuarta cuerda: es justo la que da el color de séptima."]
+    },
+    {
+      "id": "la7", "nombre": "La7", "americano": "A7", "grupo": "septimas", "notas": ["A", "C#", "E", "G"],
+      "trastes": [-1, 0, 2, 0, 2, 0], "dedos": [0, 0, 2, 0, 3, 0],
+      "colocacion": "Es La quitando el dedo del centro: corazón en la cuarta cuerda y anular en la segunda, los dos en el segundo traste.",
+      "errores": ["La tercera cuerda al aire tiene que sonar limpia: arquea los dos dedos."]
+    },
+    {
+      "id": "re7", "nombre": "Re7", "americano": "D7", "grupo": "septimas", "notas": ["D", "F#", "A", "C"],
+      "trastes": [-1, -1, 0, 2, 1, 2], "dedos": [0, 0, 0, 2, 1, 3],
+      "colocacion": "El triángulo de Re al revés: índice en el primer traste de la segunda cuerda, corazón y anular en el segundo de la tercera y la primera.",
+      "errores": ["Rasguea solo las cuatro cuerdas finas.", "Si la primera zumba, acerca el anular al traste."]
+    },
+    {
+      "id": "si7", "nombre": "Si7", "americano": "B7", "grupo": "septimas", "notas": ["B", "D#", "F#", "A"],
+      "trastes": [-1, 2, 1, 2, 0, 2], "dedos": [0, 2, 1, 3, 0, 4],
+      "colocacion": "Usa los cuatro dedos. Pon primero el corazón (quinta cuerda) y el índice (cuarta), después el anular (tercera) y por último el meñique (primera).",
+      "errores": ["La segunda cuerda va al aire: anular y meñique no deben tocarla.", "Viniendo de Mi, el corazón no se mueve: úsalo de guía."]
+    },
+    {
+      "id": "mi5", "nombre": "Mi5", "americano": "E5", "grupo": "quintas", "notas": ["E", "B"],
+      "trastes": [0, 2, 2, -1, -1, -1], "dedos": [0, 1, 2, 0, 0, 0],
+      "colocacion": "Índice y corazón en el segundo traste de la quinta y la cuarta. Toca solo las tres cuerdas gruesas.",
+      "errores": ["Deja caer un poco el índice para apagar las cuerdas finas.", "Golpe corto de púa: no hace falta barrer todas las cuerdas."]
+    },
+    {
+      "id": "la5", "nombre": "La5", "americano": "A5", "grupo": "quintas", "notas": ["A", "E"],
+      "trastes": [-1, 0, 2, 2, -1, -1], "dedos": [0, 0, 1, 2, 0, 0],
+      "colocacion": "Como Mi5 una cuerda más abajo: índice y corazón en el segundo traste de la cuarta y la tercera.",
+      "errores": ["La sexta cuerda no suena: apágala con el pulgar o con la punta de un dedo."]
+    },
+    {
+      "id": "re5", "nombre": "Re5", "americano": "D5", "grupo": "quintas", "notas": ["D", "A"],
+      "trastes": [-1, -1, 0, 2, 3, -1], "dedos": [0, 0, 0, 1, 3, 0],
+      "colocacion": "Índice en el segundo traste de la tercera y anular en el tercero de la segunda: un Re sin su última cuerda.",
+      "errores": ["No toques la primera cuerda: si suena, deja de ser una quinta."]
+    },
+    {
+      "id": "sol5", "nombre": "Sol5", "americano": "G5", "grupo": "quintas", "notas": ["G", "D"],
+      "trastes": [3, 5, 5, -1, -1, -1], "dedos": [1, 3, 4, 0, 0, 0],
+      "colocacion": "La forma que se mueve por todo el mástil: índice en el tercer traste de la sexta, anular y meñique en el quinto de la quinta y la cuarta.",
+      "errores": ["El índice, tumbado, apaga las cuerdas finas.", "Al cambiar de sitio, desliza la mano sin deshacer la forma."]
+    },
+    {
+      "id": "si5", "nombre": "Si5", "americano": "B5", "grupo": "quintas", "notas": ["B", "F#"],
+      "trastes": [-1, 2, 4, 4, -1, -1], "dedos": [0, 1, 3, 4, 0, 0],
+      "colocacion": "La misma forma de Sol5 con el índice en el segundo traste de la quinta cuerda.",
+      "errores": ["La punta del índice roza la sexta para apagarla."]
+    }
+  ]
+}

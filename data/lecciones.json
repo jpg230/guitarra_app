@@ -1,0 +1,102 @@
+{
+  "lecciones": [
+    {
+      "id": "guitarra", "titulo": "La guitarra, la postura y la afinación", "resumen": "Cómo se llama cada cosa, cómo sentarse, cómo coger la púa y cómo afinar.", "minutos": 15,
+      "bloques": [
+        { "tipo": "texto", "titulo": "Conoce tu guitarra", "parrafos": ["Las cuerdas se cuentan de abajo arriba: la primera es la más fina y la sexta, la más gruesa. Al aire suenan Mi, Si, Sol, Re, La y Mi.", "Los trastes se cuentan desde la cejuela. «Segundo traste» significa pisar en el hueco entre la primera y la segunda barra de metal, pegado a la segunda."] },
+        { "tipo": "ilustracion", "cual": "guitarra" },
+        { "tipo": "lista", "titulo": "Siéntate así", "items": ["En una silla sin brazos, con la espalda recta y los dos pies apoyados.", "La curva de la guitarra, sobre el muslo derecho; el mástil, un poco hacia arriba.", "El antebrazo derecho descansa en el borde de la caja y sujeta la guitarra. La mano izquierda no la sostiene.", "Si eres zurdo y tocas con guitarra de zurdo, cambia izquierda por derecha en todas las explicaciones."] },
+        { "tipo": "lista", "titulo": "La púa", "items": ["Apóyala en el lateral del índice y pon el pulgar encima: que asome medio centímetro.", "Sujétala con firmeza justa. Si se te cae, aprieta un poco; si rasca, afloja.", "El movimiento sale de la muñeca, como si sacudieras agua de los dedos.", "Para la rumba, deja la púa: se toca con los dedos."] },
+        { "tipo": "texto", "titulo": "Afina antes de tocar", "parrafos": ["Una guitarra desafinada suena mal aunque lo hagas todo bien. Abre el afinador, toca una cuerda y mira la aguja: a la izquierda está baja (tensa la clavija) y a la derecha está alta (afloja).", "Empieza por la sexta cuerda. Si te pasas, afloja de más y vuelve subiendo: así la cuerda aguanta mejor la afinación."] },
+        { "tipo": "enlace", "texto": "Abrir el afinador", "ruta": "#/afinador" },
+        { "tipo": "consejo", "texto": "Los primeros días duelen las yemas. Es normal y se pasa en dos o tres semanas. Mejor quince minutos cada día que dos horas el domingo." }
+      ]
+    },
+    {
+      "id": "diagramas", "titulo": "Cómo leer un diagrama", "resumen": "Qué significan las líneas, los puntos de colores, la O y la X.", "minutos": 10,
+      "bloques": [
+        { "tipo": "texto", "titulo": "El mástil de pie", "parrafos": ["Imagina la guitarra de pie frente a ti. Las líneas verticales son las cuerdas, con la más gruesa a la izquierda. Las horizontales son los trastes, y la barra ancha de arriba es la cejuela."] },
+        { "tipo": "ilustracion", "cual": "diagrama" },
+        { "tipo": "texto", "titulo": "Un número para cada dedo", "parrafos": ["En la mano izquierda, el 1 es el índice, el 2 el corazón, el 3 el anular y el 4 el meñique. El pulgar no lleva número: se queda detrás del mástil.", "En toda la aplicación cada dedo tiene además su color."] },
+        { "tipo": "ilustracion", "cual": "mano" },
+        { "tipo": "lista", "titulo": "Que cada nota suene limpia", "items": ["Pisa con la punta del dedo y los nudillos doblados.", "Pégate a la barra de metal por el lado de la cejuela: más cerca, menos fuerza.", "Si una cuerda zumba, acerca el dedo al traste o aprieta un poco más.", "Si una cuerda no suena, busca qué dedo vecino la está rozando."] },
+        { "tipo": "texto", "titulo": "Pruébalo", "parrafos": ["Pulsa el dibujo para oír el acorde entero. En «Cómo se pone» puedes tocar cada cuerda por separado y escuchar cómo debe sonar. Después pisa el acorde en tu guitarra y compara cuerda por cuerda."] },
+        { "tipo": "acordes", "ids": ["mim"] }
+      ]
+    },
+    {
+      "id": "primeros-acordes", "titulo": "Primeros acordes", "resumen": "Mim y Lam para arrancar; después Mi, Re, La, Do, Sol y Rem.", "minutos": 60,
+      "bloques": [
+        { "tipo": "texto", "titulo": "Paso 1: Mim y Lam", "parrafos": ["Empieza por estos dos. Pon la mano, toca cuerda por cuerda, corrige la que no suene, suelta y vuelve a empezar. Cinco veces cada uno."] },
+        { "tipo": "acordes", "ids": ["mim", "lam"] },
+        { "tipo": "progresion", "titulo": "Tu primera rueda", "compases": ["mim", "mim", "lam", "lam"], "ritmo": "negras", "bpm": 60 },
+        { "tipo": "texto", "titulo": "Paso 2: Mi, Re y La", "parrafos": ["Mi es la forma de Lam movida una cuerda. Re y La son pequeños y ocupan solo las cuerdas finas. Con los tres se tocan cientos de canciones."] },
+        { "tipo": "acordes", "ids": ["mi", "re", "la"] },
+        { "tipo": "progresion", "titulo": "La, Re y Mi", "compases": ["la", "la", "re", "re", "mi", "mi", "la", "la"], "ritmo": "negras", "bpm": 60 },
+        { "tipo": "texto", "titulo": "Paso 3: Do, Sol y Rem", "parrafos": ["Do y Sol piden estirar más la mano: paciencia. De Lam a Do solo se mueve el anular, así que ese cambio es un buen puente."] },
+        { "tipo": "acordes", "ids": ["do", "sol", "rem"] },
+        { "tipo": "progresion", "titulo": "La rueda de Sol", "compases": ["sol", "sol", "mim", "mim", "do", "do", "re", "re"], "ritmo": "negras", "bpm": 60 },
+        { "tipo": "consejo", "texto": "No hace falta dominar los ocho para seguir. Con Mim, Lam, Re y Sol ya puedes pasar a la lección siguiente." }
+      ]
+    },
+    {
+      "id": "cambios", "titulo": "Cambiar de acorde", "resumen": "El ejercicio de un minuto: cuántos cambios limpios te salen.", "minutos": 20,
+      "bloques": [
+        { "tipo": "texto", "titulo": "El truco está en el cambio", "parrafos": ["Saber acordes es fácil; pasar de uno a otro a tiempo es lo que hace que suene a música. El mejor ejercicio dura un minuto.", "Elige dos acordes, pon el reloj y cambia de uno a otro rasgueando una sola vez en cada uno. Cuenta cada cambio. La aplicación guarda tu récord y dibuja tu progreso."] },
+        { "tipo": "lista", "titulo": "Para ir más rápido", "items": ["Busca el dedo guía: el que no se mueve o se desliza por la misma cuerda.", "Mueve todos los dedos a la vez, no de uno en uno.", "Despega poco los dedos: cuanto menos viaje, menos tiempo.", "Mira el acorde siguiente antes de soltar el que tienes."] },
+        { "tipo": "cambios", "titulo": "Pares para empezar", "pares": [["mim", "lam"], ["lam", "do"], ["la", "re"], ["mi", "la"], ["sol", "mim"], ["do", "sol"], ["re", "sol"], ["lam", "rem"]] },
+        { "tipo": "consejo", "texto": "Con 30 cambios limpios en un minuto ya puedes tocar una canción lenta. Con 60, casi cualquiera." }
+      ]
+    },
+    {
+      "id": "rasgueos", "titulo": "Rasgueos básicos y vals", "resumen": "Negras, pop, balada y vals. Al terminar tienes cuatro canciones listas.", "minutos": 30,
+      "bloques": [
+        { "tipo": "texto", "titulo": "La mano no se para", "parrafos": ["La mano derecha sube y baja siempre al mismo paso, como un péndulo, toque o no las cuerdas. En los dibujos, la flecha hacia abajo es un golpe de la cuerda gruesa a la fina; hacia arriba, al revés. Donde no hay flecha, la mano pasa por el aire."] },
+        { "tipo": "ritmo", "id": "negras" },
+        { "tipo": "ritmo", "id": "pop" },
+        { "tipo": "ritmo", "id": "balada" },
+        { "tipo": "texto", "titulo": "El vals", "parrafos": ["No todo va de cuatro en cuatro. El vals cuenta tres: uno fuerte y dos suaves. Lo usan muchas canciones populares."] },
+        { "tipo": "ritmo", "id": "vals" },
+        { "tipo": "progresion", "titulo": "Rueda de práctica", "compases": ["sol", "re", "mim", "do"], "ritmo": "pop", "bpm": 70 },
+        { "tipo": "enlace", "texto": "Tocar «No dudaría»", "ruta": "#/cancion/no-dudaria" }
+      ]
+    },
+    {
+      "id": "rumba", "titulo": "Cadencia andaluza y rumba", "resumen": "Lam, Sol, Fa y Mi: el sonido del sur, con su golpe apagado.", "minutos": 30,
+      "bloques": [
+        { "tipo": "texto", "titulo": "Cuatro acordes que bajan", "parrafos": ["Lam, Sol, Fa, Mi: la cadencia andaluza. Baja como una escalera y está en media discografía flamenca. Para Fa usa de momento la versión fácil."] },
+        { "tipo": "acordes", "ids": ["lam", "sol", "fa-facil", "mi"] },
+        { "tipo": "progresion", "titulo": "La cadencia, despacio", "compases": ["lam", "lam", "sol", "sol", "fa-facil", "fa-facil", "mi", "mi"], "ritmo": "negras", "bpm": 70 },
+        { "tipo": "lista", "titulo": "El golpe apagado", "items": ["Deja la púa y usa los dedos.", "Lanza los dedos hacia abajo contra las cuerdas, como para rasguear.", "Justo al tocarlas, apoya encima el canto de la palma: suena «chas» y la nota se corta.", "Desde ahí, sube con el pulgar o el índice."] },
+        { "tipo": "ritmo", "id": "rumba-facil" },
+        { "tipo": "ritmo", "id": "rumba" },
+        { "tipo": "progresion", "titulo": "Cadencia por rumba", "compases": ["lam", "sol", "fa-facil", "mi"], "ritmo": "rumba-facil", "bpm": 75 },
+        { "tipo": "enlace", "texto": "Tocar «Me quedo contigo»", "ruta": "#/cancion/me-quedo-contigo" }
+      ]
+    },
+    {
+      "id": "rock", "titulo": "Quintas y rock", "resumen": "Power chords, púa y palm mute.", "minutos": 25,
+      "bloques": [
+        { "tipo": "texto", "titulo": "Menos cuerdas, más fuerza", "parrafos": ["Las quintas son acordes de dos notas. No son alegres ni tristes, y por eso aguantan la distorsión y sirven para todo en el rock.", "Mi5, La5 y Re5 usan cuerdas al aire. Sol5 y Si5 usan una forma que puedes mover por todo el mástil: cambia de traste y cambia de acorde."] },
+        { "tipo": "acordes", "ids": ["mi5", "la5", "re5", "sol5", "si5"] },
+        { "tipo": "lista", "titulo": "Palm mute", "items": ["Apoya el canto de la mano derecha sobre las cuerdas, pegado al puente.", "Toca hacia abajo con la púa: el sonido sale corto y seco, pero se oye la nota.", "En el acento, levanta la mano y deja que suene abierto."] },
+        { "tipo": "ritmo", "id": "rock" },
+        { "tipo": "progresion", "titulo": "Rueda de rock", "compases": ["mi5", "mi5", "la5", "la5", "re5", "re5", "la5", "la5"], "ritmo": "rock", "bpm": 90 },
+        { "tipo": "enlace", "texto": "Tocar «Maneras de vivir»", "ruta": "#/cancion/maneras-de-vivir" }
+      ]
+    },
+    {
+      "id": "septimas", "titulo": "Séptimas, Fa y Sim", "resumen": "El color de las séptimas y los dos acordes con cejilla que más se usan.", "minutos": 40,
+      "bloques": [
+        { "tipo": "texto", "titulo": "Las séptimas", "parrafos": ["Son los acordes que ya sabes con una nota más, que crea tensión y pide resolver: Si7 quiere ir a Mi, Mi7 a La, La7 a Re y Re7 a Sol."] },
+        { "tipo": "acordes", "ids": ["mi7", "la7", "re7", "si7"] },
+        { "tipo": "progresion", "titulo": "Tensión y descanso", "compases": ["mim", "lam", "re7", "sol", "lam", "si7", "mim", "mim"], "ritmo": "negras", "bpm": 70 },
+        { "tipo": "texto", "titulo": "La cejilla", "parrafos": ["Hacer cejilla es pisar varias cuerdas con el índice tumbado. Cuesta al principio a todo el mundo. Por eso aquí tienes cada acorde en su versión fácil y en la de cejilla: en las canciones puedes cambiar de una a otra con un botón."] },
+        { "tipo": "acordes", "ids": ["fa-facil", "fa", "sim-facil", "sim"] },
+        { "tipo": "lista", "titulo": "Cómo conseguirla", "items": ["Practica la cejilla sola: solo el índice en el primer traste, cuerda por cuerda.", "Gira el dedo hacia su lado duro, el del pulgar.", "Baja el pulgar por detrás del mástil y tira suave con el brazo: no es fuerza de dedos.", "Dos minutos al día. Si duele la muñeca, para."] },
+        { "tipo": "cambios", "titulo": "Cambios para practicar", "pares": [["do", "fa-facil"], ["do", "fa"], ["mim", "si7"], ["sim-facil", "lam"]] },
+        { "tipo": "enlace", "texto": "Tocar «Resistiré»", "ruta": "#/cancion/resistire" }
+      ]
+    }
+  ]
+}

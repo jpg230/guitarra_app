@@ -1,0 +1,53 @@
+{
+  "ritmos": [
+    {
+      "id": "negras", "nombre": "Abajo en negras", "compas": 4, "subdivision": 2, "bpm": 70, "acorde": "mim", "leccion": "rasgueos",
+      "pasos": ["abajo!", "-", "abajo", "-", "abajo", "-", "abajo", "-"],
+      "percusion": { "bombo": [0, 4], "caja": [2, 6], "charles": [0, 2, 4, 6] },
+      "explicacion": "Un golpe hacia abajo en cada pulso. Cuenta en voz alta «uno, dos, tres, cuatro» y deja que la mano caiga desde la muñeca.",
+      "consejo": "Aunque solo toques al bajar, la mano sube siempre entre golpe y golpe. Ese vaivén es la base de todos los demás ritmos."
+    },
+    {
+      "id": "pop", "nombre": "Pop 4/4", "compas": 4, "subdivision": 2, "bpm": 75, "acorde": "sol", "leccion": "rasgueos",
+      "pasos": ["abajo!", "-", "abajo", "arriba", "-", "arriba", "abajo", "arriba"],
+      "percusion": { "bombo": [0, 5], "caja": [2, 6], "charles": [0, 1, 2, 3, 4, 5, 6, 7] },
+      "explicacion": "Abajo, abajo-arriba, arriba-abajo-arriba. Es el rasgueo más usado del pop y sirve para casi cualquier canción de cuatro tiempos.",
+      "consejo": "En el tercer pulso la mano baja sin tocar. No la pares: pasa por el aire y recoge las cuerdas al subir."
+    },
+    {
+      "id": "balada", "nombre": "Balada", "compas": 4, "subdivision": 2, "bpm": 70, "acorde": "do", "leccion": "rasgueos",
+      "pasos": ["bajo!", "-", "abajo", "-", "abajo", "arriba", "abajo", "-"],
+      "percusion": { "bombo": [0, 4], "caja": [6], "charles": [0, 2, 4, 6] },
+      "explicacion": "Primero la cuerda grave del acorde sola y después rasgueos suaves: bajo, abajo, abajo-arriba, abajo.",
+      "consejo": "El bajo de Mi y Sol está en la sexta cuerda; el de La y Do, en la quinta; el de Re y Fa fácil, en la cuarta."
+    },
+    {
+      "id": "vals", "nombre": "Vals 3/4", "compas": 3, "subdivision": 2, "bpm": 90, "acorde": "re", "leccion": "rasgueos",
+      "pasos": ["bajo!", "-", "abajo", "-", "abajo", "-"],
+      "percusion": { "bombo": [0], "charles": [2, 4] },
+      "explicacion": "Tres pulsos: la cuerda grave en el uno y dos rasgueos ligeros. Pum, chin, chin.",
+      "consejo": "El uno pesa y los otros dos acompañan. Si te pierdes, rasguea abajo en los tres pulsos acentuando el primero."
+    },
+    {
+      "id": "rock", "nombre": "Rock con púa", "compas": 4, "subdivision": 2, "bpm": 90, "acorde": "mi5", "leccion": "rock",
+      "pasos": ["abajo!", "mute", "mute", "mute", "abajo!", "mute", "mute", "mute"],
+      "percusion": { "bombo": [0, 4, 5], "caja": [2, 6], "charles": [0, 1, 2, 3, 4, 5, 6, 7] },
+      "explicacion": "Ocho corcheas, todas hacia abajo. En las apagadas (palm mute) el canto de la mano derecha descansa junto al puente; en los acentos se levanta.",
+      "consejo": "Si el sonido muere del todo, la mano está demasiado lejos del puente. Busca el punto en que todavía se reconoce la nota."
+    },
+    {
+      "id": "rumba-facil", "nombre": "Rumba para empezar", "compas": 4, "subdivision": 2, "bpm": 75, "acorde": "lam", "leccion": "rumba",
+      "pasos": ["abajo!", "-", "golpe", "arriba", "abajo", "-", "golpe", "arriba"],
+      "percusion": { "cajonGrave": [0, 3, 4], "cajonAgudo": [2, 6], "palmas": [2, 6] },
+      "explicacion": "La rumba con sitio para respirar: abajo, golpe-arriba, abajo, golpe-arriba. El golpe cae en los pulsos dos y cuatro.",
+      "consejo": "El golpe apagado es un rasgueo en el que la palma aterriza sobre las cuerdas al mismo tiempo que los dedos: suena «chas», sin nota."
+    },
+    {
+      "id": "rumba", "nombre": "Rumba flamenca", "compas": 4, "subdivision": 2, "bpm": 85, "acorde": "lam", "leccion": "rumba",
+      "pasos": ["abajo!", "arriba", "golpe", "arriba", "abajo!", "arriba", "golpe", "arriba"],
+      "percusion": { "cajonGrave": [0, 3, 4], "cajonAgudo": [2, 6, 7], "palmas": [1, 2, 5, 6] },
+      "explicacion": "Ocho corcheas sin parar: abajo-arriba, golpe-arriba, y otra vez. La mano es un péndulo y el golpe apagado marca los pulsos dos y cuatro.",
+      "consejo": "Di «ta-ca chas-ca» mientras tocas. Empieza muy lento: lo que da el aire flamenco es que el golpe caiga siempre en su sitio, no la velocidad."
+    }
+  ]
+}

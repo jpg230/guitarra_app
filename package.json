@@ -1,0 +1,16 @@
+{
+  "name": "guitarra-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Aprende a tocar la guitarra desde cero",
+  "scripts": {
+    "start": "node scripts/servidor.js",
+    "test": "node --test \"tests/*.test.js\"",
+    "e2e": "playwright test",
+    "iconos": "node scripts/iconos.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
