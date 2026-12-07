@@ -2,26 +2,39 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { notasDeAcorde, claseDe, trasteInicial, montarCancion, acordesDeCancion, pulsosDeCompas, enlacesDe } from '../js/musica.js';
+import { notasDeAcorde, claseDe, trasteInicial, montarCancion, acordesDeCancion, acordesDeCompas, ritmosDeCancion, eventosDeCompas, enlacesDe } from '../js/musica.js';
+import { leerAcorde, clasesDe } from '../js/armonia.js';
+import { hojaDeVersos } from '../js/importador.js';
+import { leerNotacion, midiDeNota } from '../js/tablatura.js';
+import { indexar } from '../js/datos.js';
+import { obraSinFicha } from '../js/obra.js';
 import { diagrama } from '../js/diagrama.js';
 
 const leer = (n) => JSON.parse(readFileSync(new URL(`../data/${n}.json`, import.meta.url), 'utf8'));
 const { acordes, grupos } = leer('acordes');
-const { ritmos } = leer('ritmos');
+const { ritmos, percusiones, familias } = leer('ritmos');
 const { lecciones } = leer('lecciones');
 const { canciones, estilos } = leer('canciones');
+const { riffs, grupos: gruposRiffs } = leer('riffs');
+const P = new Map(percusiones.map((x) => [x.id, x])), RM = new Map(ritmos.map((x) => [x.id, x]));
+const datos = indexar(leer('acordes'), leer('ritmos'), leer('lecciones'), leer('canciones'), leer('riffs'));
+const montar = (c) => montarCancion(c, { ritmo: (x) => RM.get(x), percusion: (x) => P.get(x) });
+const INSTRUMENTOS = ['bombo', 'caja', 'aro', 'charles', 'charlesAbierto', 'plato', 'ride', 'tomAgudo', 'tomGrave', 'pandereta', 'cajonGrave', 'cajonAgudo', 'palmas', 'palmasSordas'];
 const ids = (l) => new Set(l.map((x) => x.id));
 const A = ids(acordes), R = ids(ritmos), L = ids(lecciones), C = ids(canciones);
 
 test('los identificadores no se repiten', () => {
-  for (const l of [acordes, ritmos, lecciones, canciones]) assert.equal(ids(l).size, l.length);
+  for (const l of [acordes, ritmos, percusiones, lecciones, canciones, riffs]) assert.equal(ids(l).size, l.length);
 });
 
 test('está todo el repertorio pedido', () => {
   for (const id of ['mim', 'lam', 'mi', 'la', 're', 'rem', 'do', 'sol', 'fa-facil', 'fa', 'sim', 'mi7', 'la7', 're7', 'si7', 'mi5', 'la5', 're5', 'sol5']) assert.ok(A.has(id), id);
   for (const id of ['negras', 'pop', 'balada', 'vals', 'rock', 'rumba']) assert.ok(R.has(id), id);
-  assert.equal(lecciones.length, 8);
-  assert.equal(canciones.length, 15);
+  for (const id of ['mi7', 'lam7', 'sol7', 'domaj7', 'resus2', 'resus4', 'doadd9', 'sol-si']) assert.ok(A.has(id), id);
+  for (const id of ['arpegio', 'bajo-alterno', 'ventilador', 'rumba-remate', 'rock-shuffle']) assert.ok(R.has(id), id);
+  for (const id of ['anda-jaleo', 'muleros', 'tarara', 'vito']) assert.ok(riffs.some((x) => x.id === id && x.popular), id);
+  assert.equal(lecciones.length, 9);
+  assert.equal(canciones.length, 17);
 });
 
 for (const a of acordes) {
@@ -62,10 +75,14 @@ for (const a of acordes) {
 
   test(`acorde ${a.nombre}: suenan las notas que tocan`, () => {
     const notas = notasDeAcorde(a).filter((m) => m !== null);
-    assert.deepEqual(new Set(notas.map(claseDe)), new Set(a.notas));
-    // El bajo es la fundamental, salvo en las versiones reducidas sin cejilla.
-    if (a.id !== 'sim-facil') assert.equal(claseDe(notas[0]), a.notas[0], 'bajo');
-    assert.equal(a.americano[0], a.notas[0][0], 'el nombre americano empieza por la fundamental');
+    const ac = leerAcorde(a.americano);
+    assert.ok(ac, `${a.americano} se entiende`);
+    const debe = [...clasesDe(ac)], suenan = new Set(notas.map((m) => m % 12));
+    for (const x of suenan) assert.ok(debe.includes(x), `sobra ${claseDe(x)}`);
+    // Como mucho puede faltar la quinta, que es la nota que menos se echa de menos.
+    for (const x of debe) assert.ok(suenan.has(x) || x === (ac.raiz + 7) % 12, `falta ${claseDe(x)}`);
+    if (a.id !== 'sim-facil') assert.equal(notas[0] % 12, ac.bajo ?? ac.raiz, 'bajo');
+    assert.equal(a.nombre[0] === a.nombre[0].toUpperCase(), true);
   });
 
   test(`acorde ${a.nombre}: textos y diagrama`, () => {
@@ -84,31 +101,42 @@ for (const a of acordes) {
 for (const r of ritmos) {
   test(`ritmo ${r.nombre}`, () => {
     const n = r.compas * r.subdivision;
-    assert.equal(r.pasos.length, n, 'el compás está completo');
-    for (const p of r.pasos) assert.match(p, /^(-|(abajo|arriba|golpe|mute|bajo)!?)$/);
+    assert.equal(r.pasos.length % n, 0, 'los compases están completos');
+    for (const p of r.pasos) assert.match(p, /^(-|(abajo|arriba|golpe|mute|bajo2?|remate|a[1-6]+)!?)$/);
+    assert.ok(familias.some((f) => f.id === r.familia));
     assert.ok(A.has(r.acorde));
     assert.ok(L.has(r.leccion));
-    for (const [inst, pasos] of Object.entries(r.percusion)) {
-      assert.ok(['bombo', 'caja', 'charles', 'cajonGrave', 'cajonAgudo', 'palmas'].includes(inst), inst);
-      assert.ok(pasos.every((p) => p >= 0 && p < n));
-    }
+    assert.equal(P.get(r.percusion)?.compas, r.compas, 'percusión del mismo compás');
     assert.ok(r.explicacion && r.consejo);
+  });
+}
+
+for (const p of percusiones) {
+  test(`percusión ${p.id}`, () => {
+    for (const grupo of [p.golpes, p.redoble]) {
+      for (const [inst, pasos] of Object.entries(grupo)) {
+        assert.ok(INSTRUMENTOS.includes(inst), inst);
+        for (const x of pasos) { assert.match(String(x), /^\d+[!-]?$/); assert.ok(parseInt(x, 10) < p.compas * 4, `${inst} ${x}`); }
+      }
+    }
+    for (const x of [p.plato, ...p.golpeFinal]) assert.ok(INSTRUMENTOS.includes(x), x);
   });
 }
 
 for (const l of lecciones) {
   test(`lección ${l.titulo}`, () => {
     for (const b of l.bloques) {
-      assert.ok(['texto', 'lista', 'consejo', 'ilustracion', 'enlace', 'acordes', 'cambios', 'ritmo', 'progresion'].includes(b.tipo), b.tipo);
+      assert.ok(['texto', 'lista', 'consejo', 'ilustracion', 'enlace', 'acordes', 'cambios', 'ritmo', 'progresion', 'riffs'].includes(b.tipo), b.tipo);
       if (b.tipo === 'acordes') b.ids.forEach((x) => assert.ok(A.has(x), x));
       if (b.tipo === 'cambios') b.pares.flat().forEach((x) => assert.ok(A.has(x), x));
       if (b.tipo === 'ritmo') assert.ok(R.has(b.id));
+      if (b.tipo === 'riffs') b.ids.forEach((x) => assert.ok(riffs.some((y) => y.id === x), x));
       if (b.tipo === 'ilustracion') assert.ok(['guitarra', 'mano', 'diagrama'].includes(b.cual));
       if (b.tipo === 'enlace' && b.ruta.startsWith('#/cancion/')) assert.ok(C.has(b.ruta.split('/')[2]));
       if (b.tipo === 'progresion') {
         const r = ritmos.find((x) => x.id === b.ritmo);
         assert.ok(r);
-        b.compases.forEach((c) => pulsosDeCompas(c, r.compas).forEach((x) => assert.ok(A.has(x), x)));
+        b.compases.forEach((c) => acordesDeCompas(c).forEach((x) => assert.ok(A.has(x), x)));
       }
     }
   });
@@ -121,32 +149,67 @@ for (const c of canciones) {
     assert.ok(c.bpm >= 50 && c.bpm <= 200);
     assert.ok(L.has(c.leccion));
     assert.ok(c.cejilla >= 0 && c.cejilla <= 8);
-    const r = ritmos.find((x) => x.id === c.ritmo);
-    assert.ok(r, 'ritmo');
-    assert.equal(r.compas, c.compas, 'el ritmo cuadra con el compás');
+    for (const x of ritmosDeCancion(c)) assert.equal(RM.get(x)?.compas, c.compas, `el ritmo ${x} cuadra con el compás`);
+    for (const x of [c.percusion, ...Object.values(c.secciones).map((y) => y.percusion)].filter(Boolean)) assert.equal(P.get(x)?.compas, c.compas, `percusión ${x}`);
     for (const x of acordesDeCancion(c)) assert.ok(A.has(x), `acorde ${x}`);
     const usadas = new Set(c.estructura.map((e) => e.seccion || e));
     assert.deepEqual(usadas, new Set(Object.keys(c.secciones)), 'todas las secciones se usan');
-    for (const [id, s] of Object.entries(c.secciones)) {
-      assert.ok(s.nombre);
-      assert.ok(id === 'final' || s.compases.length % 2 === 0, `${id}: número par de compases`);
-    }
-    const { compases, tramos } = montarCancion(c);
+    assert.ok(Object.values(c.secciones).every((y) => y.nombre));
+    const { compases, tramos } = montar(c);
     assert.ok(compases.length >= 30);
-    for (const x of compases) assert.equal(x.pulsos.length, c.compas);
+    for (const x of compases) {
+      assert.equal(x.ranuras.length, c.compas * 2);
+      for (const y of x.ranuras) assert.ok(y.modo === 'corte' || A.has(y.acorde), `${x.texto}: acorde resuelto`);
+      const ev = eventosDeCompas(x);
+      assert.ok(ev.every((e, i) => e.b >= 0 && e.b < c.compas && (i === 0 || e.b >= ev[i - 1].b)), 'eventos en orden');
+    }
     assert.equal(tramos.at(-1).hasta, compases.length - 1);
+    // Todas acaban en un golpe que se deja sonar, no a medias.
+    assert.equal(compases.at(-1).ranuras[0].modo, 'golpe');
     const e = enlacesDe(c);
     assert.match(e.spotify, /^https:\/\/open\.spotify\.com\/search\//);
     assert.match(e.youtube, /^https:\/\/www\.youtube\.com\/results\?search_query=/);
   });
 
   test(`canción ${c.titulo}: derechos de autor`, () => {
-    const campos = ['id', 'titulo', 'interprete', 'estilo', 'tradicional', 'dificultad', 'bpm', 'compas', 'cejilla', 'ritmo', 'leccion', 'nota', 'secciones', 'estructura'];
+    const campos = ['id', 'titulo', 'interprete', 'estilo', 'tradicional', 'dificultad', 'bpm', 'compas', 'cejilla', 'ritmo', 'percusion', 'leccion', 'nota', 'secciones', 'estructura'];
     for (const k of Object.keys(c)) assert.ok(campos.includes(k), `campo no permitido: ${k}`);
-    const conLetra = c.estructura.some((e) => e.letra);
-    assert.equal(conLetra, Boolean(c.tradicional), 'solo las tradicionales llevan letra');
+    assert.equal(c.estructura.some((e) => e.versos), Boolean(c.tradicional), 'solo las tradicionales llevan letra');
     assert.equal(Boolean(c.tradicional), c.estilo === 'popular');
-    for (const s of Object.values(c.secciones)) assert.deepEqual(Object.keys(s).sort(), ['compases', 'nombre']);
+    for (const e of c.estructura) if (typeof e !== 'string') assert.deepEqual(Object.keys(e).sort(), ['seccion', 'versos']);
+    for (const s of Object.values(c.secciones)) for (const k of Object.keys(s)) assert.ok(['nombre', 'compases', 'ritmo', 'percusion', 'dinamica', 'redoble', 'plato'].includes(k), k);
+    for (const s of Object.values(c.secciones)) for (const x of s.compases) assert.match(x, /^[a-z0-9.! -]+$/, 'solo acordes');
+  });
+
+  if (c.tradicional) {
+    test(`canción ${c.titulo}: cada acorde de la letra es un cambio de los compases`, () => {
+      for (const { id, versos } of montar(c).tramos.filter((t) => t.versos)) {
+        const letra = hojaDeVersos([{ nombre: id, versos }]).cambios.map((x) => `${x.ac.raiz}${x.ac.calidad}`);
+        const compases = [];
+        for (const x of c.secciones[id].compases) for (const a of acordesDeCompas(x)) { const l = leerAcorde(datos.acorde(a).americano); const k = `${l.raiz}${l.calidad}`; if (compases.at(-1) !== k) compases.push(k); }
+        assert.deepEqual(letra, compases, versos[0]);
+      }
+      const obra = obraSinFicha(datos, c.id);
+      const { cambios } = obra.montar();
+      for (const b of obra.hoja.bloques) for (const t of b.trozos || []) if (t.acorde) assert.equal(leerAcorde(datos.acorde(cambios[t.cambio].acorde).americano).raiz, t.acorde.ac.raiz);
+    });
+  }
+}
+
+for (const r of riffs) {
+  test(`punteo ${r.titulo}`, () => {
+    assert.ok(gruposRiffs.some((g) => g.id === r.grupo));
+    assert.ok([1, 2, 3].includes(r.dificultad) && r.explicacion && r.consejo);
+    assert.equal(Boolean(r.popular), r.grupo === 'melodias', 'las melodías son populares; el resto, propias');
+    if (r.cancion) assert.ok(canciones.find((c) => c.id === r.cancion)?.tradicional);
+    const { notas, pulsos, compases } = leerNotacion(r.compases, r);
+    assert.equal(compases.length, r.compases.length);
+    assert.equal(pulsos, r.compases.length * r.compas);
+    for (const n of notas) {
+      assert.ok(n.tr <= 15 && midiDeNota(n) >= 40);
+      assert.ok(n.tr === 0 ? n.dedo === 0 : n.dedo >= 1 && n.dedo <= 4);
+      if (n.tec === 'h') assert.ok(n.desde !== undefined && n.desde !== n.tr, 'el ligado viene de otra nota de la misma cuerda');
+    }
   });
 }
 

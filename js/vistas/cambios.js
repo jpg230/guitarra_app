@@ -1,6 +1,7 @@
 // Un minuto de cambios entre dos acordes: cuenta, récord y gráfica.
 import { icono, esc, cabecera } from '../ui.js';
 import { diagrama } from '../diagrama.js';
+import { pintarCambio } from './cambio.js';
 import { mantenerEncendida } from '../pantalla.js';
 import * as audio from '../audio.js';
 import * as progreso from '../progreso.js';
@@ -18,6 +19,7 @@ export default function cambios(cont, datos, a = 'mim', b = 'lam') {
     <div class="cambios">
       <div class="cambios-elegir">${selector('a', 'De', a)}${selector('b', 'a', b)}</div>
       <div class="cambios-dibujos">${[a, b].map((x) => `<div><b>${esc(datos.acorde(x).nombre)}</b>${diagrama(datos.acorde(x))}</div>`).join('')}</div>
+      <details class="opciones" id="como"><summary>${icono('mano')}Cómo se hace este cambio</summary><div class="pestanas" role="group" aria-label="Sentido">${[[a, b], [b, a]].map(([x, y], i) => `<button type="button" data-sentido="${i}" aria-pressed="${i === 0}">De ${esc(datos.acorde(x).nombre)} a ${esc(datos.acorde(y).nombre)}</button>`).join('')}</div><div id="animacion"></div></details>
       <p class="cambios-tiempo" role="timer"><b id="segundos">${DURACION}</b> segundos</p>
       <button type="button" class="contador" id="contador"><strong id="total">Empezar</strong><small id="ayuda">${AYUDA}</small></button>
       <div id="resultado"></div>
@@ -29,6 +31,16 @@ export default function cambios(cont, datos, a = 'mim', b = 'lam') {
   for (const x of ['a', 'b']) {
     $(`#sel-${x}`).onchange = () => { location.hash = `#/cambios/${$('#sel-a').value}/${$('#sel-b').value}`; };
   }
+
+  let quitarAnimacion = () => {};
+  const animar = (al) => {
+    quitarAnimacion();
+    cont.querySelectorAll('[data-sentido]').forEach((x) => x.setAttribute('aria-pressed', Number(x.dataset.sentido) === al));
+    const [x, y] = al ? [b, a] : [a, b];
+    quitarAnimacion = pintarCambio($('#animacion'), datos.acorde(x), datos.acorde(y));
+  };
+  $('#como').ontoggle = () => ($('#como').open ? animar(0) : quitarAnimacion());
+  cont.querySelectorAll('[data-sentido]').forEach((x) => { x.onclick = () => animar(Number(x.dataset.sentido)); });
 
   function historial() {
     const m = progreso.marcas(a, b);
@@ -120,6 +132,7 @@ export default function cambios(cont, datos, a = 'mim', b = 'lam') {
   document.addEventListener('keyup', tecla);
   historial();
   return () => {
+    quitarAnimacion();
     clearTimeout(espera);
     clearInterval(reloj);
     mantenerEncendida(false);

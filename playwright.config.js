@@ -20,6 +20,7 @@ export default defineConfig({
   projects: [
     { name: 'movil', use: { ...devices['Pixel 7'] } },
     { name: 'movil-pequeno', use: { ...devices['Pixel 7'], viewport: { width: 360, height: 640 } }, testMatch: /pantallas/ },
+    { name: 'movil-horizontal', use: { ...devices['Pixel 7'], viewport: { width: 844, height: 390 } }, testMatch: /pantallas|biblioteca|original|punteos/ },
     { name: 'escritorio', use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 768 } } },
   ],
   webServer: { command: 'node scripts/servidor.js 8123', url: 'http://localhost:8123/', reuseExistingServer: !process.env.CI },

@@ -2,6 +2,7 @@ import { icono, esc, cabecera, leyendaDedos } from '../ui.js';
 import { ilustracion } from '../ilustraciones.js';
 import { tarjetaAcorde, activarTarjetas } from './acordes.js';
 import { practica } from './practica.js';
+import { ventanaCambio } from './cambio.js';
 import * as progreso from '../progreso.js';
 
 export function listaLecciones(cont, datos) {
@@ -10,7 +11,8 @@ export function listaLecciones(cont, datos) {
       const hecha = progreso.leccionHecha(l.id);
       return `<li><a class="fila fila-leccion" href="#/leccion/${l.id}"><span class="numero${hecha ? ' hecha' : ''}">${hecha ? icono('hecho') : i + 1}</span><span class="fila-texto"><b>${esc(l.titulo)}</b><small>${esc(l.resumen)}</small></span>${icono('adelante')}</a></li>`;
     }).join('')}</ol>
-    <a class="atajo" href="#/cambios">${icono('reloj')}<span><b>Un minuto de cambios</b>Tu entrenamiento diario</span></a>`;
+    <a class="atajo" href="#/cambios">${icono('reloj')}<span><b>Un minuto de cambios</b>Tu entrenamiento diario</span></a>
+    <a class="atajo" href="#/riffs">${icono('punteo')}<span><b>Punteos</b>Ejercicios, melodías, riffs y falsetas con tablatura</span></a>`;
 }
 
 export function unaLeccion(cont, datos, id) {
@@ -32,6 +34,7 @@ export function unaLeccion(cont, datos, id) {
     if (b.tipo === 'lista') s.innerHTML = `${titulo}<ul>${b.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
     if (b.tipo === 'consejo') s.innerHTML = `<p>${esc(b.texto)}</p>`;
     if (b.tipo === 'ilustracion') s.innerHTML = ilustracion(b.cual);
+    if (b.tipo === 'riffs') s.innerHTML = `${titulo}<ul class="lista">${b.ids.map((x) => datos.riff(x)).map((r) => `<li><a class="fila" href="#/riff/${r.id}"><span class="fila-texto"><b>${esc(r.titulo)}</b></span>${icono('adelante')}</a></li>`).join('')}</ul>`;
     if (b.tipo === 'enlace') s.innerHTML = `<a class="boton" href="${esc(b.ruta)}">${esc(b.texto)}${icono('adelante')}</a>`;
     if (b.tipo === 'acordes') {
       s.innerHTML = `${titulo}<div class="rejilla-acordes">${b.ids.map((x) => tarjetaAcorde(datos.acorde(x))).join('')}</div>${leyendaDedos()}`;
@@ -40,8 +43,12 @@ export function unaLeccion(cont, datos, id) {
     if (b.tipo === 'cambios') {
       s.innerHTML = `${titulo}<div class="pares">${b.pares.map(([x, y]) => {
         const r = progreso.record(x, y);
-        return `<a class="par" href="#/cambios/${x}/${y}"><b>${esc(datos.acorde(x).nombre)} ↔ ${esc(datos.acorde(y).nombre)}</b><small>${r ? `Récord: ${r}` : 'Sin récord'}</small></a>`;
+        return `<div class="par"><a href="#/cambios/${x}/${y}"><b>${esc(datos.acorde(x).nombre)} ↔ ${esc(datos.acorde(y).nombre)}</b><small>${r ? `Récord: ${r}` : 'Un minuto, sin récord'}</small></a><button type="button" class="boton" data-ver="${x} ${y}">${icono('mano')}Ver el cambio</button></div>`;
       }).join('')}</div>`;
+      s.onclick = (e) => {
+        const p = e.target.closest('[data-ver]');
+        if (p) ventanaCambio(...p.dataset.ver.split(' ').map(datos.acorde));
+      };
     }
     if (b.tipo === 'ritmo') {
       const r = datos.ritmo(b.id);

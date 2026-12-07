@@ -1,13 +1,20 @@
 // Dibuja un acorde en SVG a partir de sus datos. Devuelve texto, sin tocar el documento.
 import { trasteInicial, notasDeAcorde, nombreNota, NOMBRE_CUERDA } from './musica.js';
 
-const X0 = 34, DX = 28, Y0 = 46, DY = 38, FILAS = 4;
+const X0 = 34, DX = 28, Y0 = 46, DY = 38;
+export const MEDIDAS = { X0, DX, Y0, DY };
 const x = (i) => X0 + i * DX;
 
 export const DEDOS = [null, 'índice', 'corazón', 'anular', 'meñique'];
 
-export function diagrama(acorde, { interactivo = false, notas = false } = {}) {
-  const ini = trasteInicial(acorde);
+/**
+ * @param o.interactivo  cada cuerda se puede tocar
+ * @param o.notas        escribe debajo qué nota suena en cada cuerda
+ * @param o.ini, filas   traste por el que empieza y cuántos se ven
+ * @param o.encima       SVG propio en lugar de los dedos (para las transiciones)
+ */
+export function diagrama(acorde, { interactivo = false, notas = false, ini = trasteInicial(acorde), filas = 4, encima = null } = {}) {
+  const FILAS = filas;
   const alto = Y0 + FILAS * DY + (notas ? 34 : 14);
   const fila = (t) => Y0 + (t - ini) * DY + DY / 2;
   const fin = Y0 + FILAS * DY;
@@ -23,6 +30,8 @@ export function diagrama(acorde, { interactivo = false, notas = false } = {}) {
     if (t === 0) p.push(`<circle class="d-aire" cx="${x(i)}" cy="${Y0 - 22}" r="7"/>`);
     if (t < 0) p.push(`<path class="d-muda" d="M${x(i) - 6} ${Y0 - 28}l12 12m0-12l-12 12"/>`);
   });
+
+  if (encima !== null) return `<svg class="diagrama" viewBox="0 0 ${X0 * 2 + 5 * DX} ${alto}" aria-hidden="true">${p.join('')}${encima}</svg>`;
 
   const c = acorde.cejilla;
   const enCejilla = (i) => c && acorde.trastes[i] === c.traste && i >= 6 - c.desde && i <= 6 - c.hasta;

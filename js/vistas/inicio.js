@@ -1,4 +1,4 @@
-import { icono, esc, puntos } from '../ui.js';
+import { icono, esc, puntos, preguntar } from '../ui.js';
 import { roseton } from '../ilustraciones.js';
 import * as progreso from '../progreso.js';
 
@@ -19,7 +19,7 @@ export default function inicio(cont, datos) {
 
   cont.innerHTML = `
     <h1 class="oculto">Inicio</h1>
-    <a class="portada" href="${destino}" id="seguir">
+    <a class="portada" href="${esc(destino)}" id="seguir">
       ${roseton()}
       <span class="portada-texto"><small>${rotulo}</small><strong>${esc(titulo)}</strong><span class="portada-boton">${icono('tocar')} Vamos</span></span>
     </a>
@@ -30,6 +30,8 @@ export default function inicio(cont, datos) {
     <div class="atajos">
       <a class="atajo" href="#/afinador">${icono('afinador')}<span><b>Afinar</b>Antes de empezar</span></a>
       <a class="atajo" href="#/cambios">${icono('reloj')}<span><b>Un minuto de cambios</b>Bate tu récord</span></a>
+      <a class="atajo" href="#/riffs">${icono('punteo')}<span><b>Punteos</b>Melodías, riffs y falsetas</span></a>
+      <a class="atajo" href="#/importar">${icono('mas')}<span><b>Añadir una canción</b>Pega su letra y sus acordes</span></a>
     </div>
     <section>
       <h2>${listas.length ? 'Ya puedes tocar' : 'Para ir abriendo boca'}</h2>
@@ -37,8 +39,8 @@ export default function inicio(cont, datos) {
     </section>
     <footer class="pie"><button type="button" class="enlace" id="borrar">Borrar mi progreso</button></footer>`;
 
-  cont.querySelector('#borrar').addEventListener('click', () => {
-    if (!confirm('Se borrarán las lecciones hechas y los récords de este dispositivo. ¿Seguro?')) return;
+  cont.querySelector('#borrar').addEventListener('click', async () => {
+    if (!await preguntar('Se borrarán las lecciones hechas y los récords de este dispositivo. Tus canciones no se tocan.', { si: 'Borrar mi progreso' })) return;
     progreso.borrarTodo();
     cont.replaceChildren();
     inicio(cont, datos);

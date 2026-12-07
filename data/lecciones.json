@@ -49,12 +49,13 @@
       ]
     },
     {
-      "id": "rasgueos", "titulo": "Rasgueos básicos y vals", "resumen": "Negras, pop, balada y vals. Al terminar tienes cuatro canciones listas.", "minutos": 30,
+      "id": "rasgueos", "titulo": "Rasgueos básicos y vals", "resumen": "Negras, pop, balada, arpegio y vals. Al terminar ya puedes tocar tus primeras canciones.", "minutos": 30,
       "bloques": [
         { "tipo": "texto", "titulo": "La mano no se para", "parrafos": ["La mano derecha sube y baja siempre al mismo paso, como un péndulo, toque o no las cuerdas. En los dibujos, la flecha hacia abajo es un golpe de la cuerda gruesa a la fina; hacia arriba, al revés. Donde no hay flecha, la mano pasa por el aire."] },
         { "tipo": "ritmo", "id": "negras" },
         { "tipo": "ritmo", "id": "pop" },
         { "tipo": "ritmo", "id": "balada" },
+        { "tipo": "ritmo", "id": "arpegio" },
         { "tipo": "texto", "titulo": "El vals", "parrafos": ["No todo va de cuatro en cuatro. El vals cuenta tres: uno fuerte y dos suaves. Lo usan muchas canciones populares."] },
         { "tipo": "ritmo", "id": "vals" },
         { "tipo": "progresion", "titulo": "Rueda de práctica", "compases": ["sol", "re", "mim", "do"], "ritmo": "pop", "bpm": 70 },
@@ -70,6 +71,7 @@
         { "tipo": "lista", "titulo": "El golpe apagado", "items": ["Deja la púa y usa los dedos.", "Lanza los dedos hacia abajo contra las cuerdas, como para rasguear.", "Justo al tocarlas, apoya encima el canto de la palma: suena «chas» y la nota se corta.", "Desde ahí, sube con el pulgar o el índice."] },
         { "tipo": "ritmo", "id": "rumba-facil" },
         { "tipo": "ritmo", "id": "rumba" },
+        { "tipo": "ritmo", "id": "ventilador" },
         { "tipo": "progresion", "titulo": "Cadencia por rumba", "compases": ["lam", "sol", "fa-facil", "mi"], "ritmo": "rumba-facil", "bpm": 75 },
         { "tipo": "enlace", "texto": "Tocar «Me quedo contigo»", "ruta": "#/cancion/me-quedo-contigo" }
       ]
@@ -82,6 +84,7 @@
         { "tipo": "lista", "titulo": "Palm mute", "items": ["Apoya el canto de la mano derecha sobre las cuerdas, pegado al puente.", "Toca hacia abajo con la púa: el sonido sale corto y seco, pero se oye la nota.", "En el acento, levanta la mano y deja que suene abierto."] },
         { "tipo": "ritmo", "id": "rock" },
         { "tipo": "progresion", "titulo": "Rueda de rock", "compases": ["mi5", "mi5", "la5", "la5", "re5", "re5", "la5", "la5"], "ritmo": "rock", "bpm": 90 },
+        { "tipo": "ritmo", "id": "rock-shuffle" },
         { "tipo": "enlace", "texto": "Tocar «Maneras de vivir»", "ruta": "#/cancion/maneras-de-vivir" }
       ]
     },
@@ -96,6 +99,18 @@
         { "tipo": "lista", "titulo": "Cómo conseguirla", "items": ["Practica la cejilla sola: solo el índice en el primer traste, cuerda por cuerda.", "Gira el dedo hacia su lado duro, el del pulgar.", "Baja el pulgar por detrás del mástil y tira suave con el brazo: no es fuerza de dedos.", "Dos minutos al día. Si duele la muñeca, para."] },
         { "tipo": "cambios", "titulo": "Cambios para practicar", "pares": [["do", "fa-facil"], ["do", "fa"], ["mim", "si7"], ["sim-facil", "lam"]] },
         { "tipo": "enlace", "texto": "Tocar «Resistiré»", "ruta": "#/cancion/resistire" }
+      ]
+    },
+    {
+      "id": "punteo", "titulo": "Tus primeros punteos", "resumen": "Leer una tablatura, un dedo por traste, púa alterna y una melodía entera.", "minutos": 40,
+      "bloques": [
+        { "tipo": "texto", "titulo": "Notas sueltas", "parrafos": ["Hasta aquí has tocado acordes. Puntear es tocar las cuerdas de una en una, y para eso se usa la tablatura: seis líneas, una por cuerda, con el número del traste que hay que pisar.", "La línea de abajo es la sexta cuerda, la más gruesa. Parece al revés, pero es como ves la guitarra al mirarla desde arriba."] },
+        { "tipo": "riffs", "titulo": "Paso 1: encontrar las cuerdas", "ids": ["leer-tablatura", "cuerdas-al-aire", "pua-alterna"] },
+        { "tipo": "lista", "titulo": "La mano izquierda", "items": ["Un dedo por traste: índice en el uno, corazón en el dos, anular en el tres y meñique en el cuatro.", "El pulgar, detrás del mástil, a la altura del corazón.", "Los dedos que no pisan se quedan cerca de las cuerdas, no tiesos.", "Pisa pegado a la barra de metal: con poca fuerza basta."] },
+        { "tipo": "riffs", "titulo": "Paso 2: un dedo por traste", "ids": ["cromatico", "cromatico-vuelta", "escalera"] },
+        { "tipo": "texto", "titulo": "Paso 3: una canción de verdad", "parrafos": ["Empieza al 50 %, pon el bucle en cuatro compases y enciende el entrenador: cada vez que completes la vuelta sube un poco, hasta llegar al tempo real."] },
+        { "tipo": "riffs", "ids": ["tarara", "muleros"] },
+        { "tipo": "enlace", "texto": "Ver todos los punteos", "ruta": "#/riffs" }
       ]
     }
   ]

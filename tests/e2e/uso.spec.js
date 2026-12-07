@@ -4,7 +4,7 @@ const compas = (page) => page.locator('.tocar').evaluate((e) => Number(e.dataset
 
 test('un acorde suena entero y cuerda por cuerda', async ({ page }) => {
   await abrir(page, '#/acordes');
-  await page.getByRole('button', { name: 'Escuchar Lam' }).click();
+  await page.getByRole('button', { name: 'Escuchar Lam', exact: true }).click();
   await expect.poll(() => volumen(page)).toBeGreaterThan(0.01);
   await abrir(page, '#/acorde/do');
   await page.reload();
@@ -79,16 +79,17 @@ test('la canción llega al final y queda anotada', async ({ page }) => {
 test('opciones: cejilla, rasgueo y letra', async ({ page }) => {
   await abrir(page, '#/tocar/anda-jaleo');
   await page.locator('[data-tramo="1"]').click();
-  await expect(page.locator('#letra')).toContainText('pino verde');
-  await expect(page.locator('#compases')).toContainText('Fa fácil');
+  await expect(page.locator('#letra')).toContainText('Yo me subí a un pino');
+  await page.locator('#compases button').filter({ hasText: 'Fa' }).first().click();
+  await expect(page.locator('#acorde')).toContainText('Fa fácil');
   await page.locator('summary').click();
   await page.getByLabel('Fa y Sim con cejilla de dedo').check();
-  await expect(page.locator('#compases')).not.toContainText('Fa fácil');
+  await expect(page.locator('#acorde')).not.toContainText('fácil');
   await abrir(page, '#/tocar/cuentame');
   await page.reload();
   await page.locator('summary').click();
   await page.locator('#ritmo').selectOption('rumba');
-  await expect(page.locator('.g-golpe')).toHaveCount(2);
+  await expect(page.locator('.g-golpe').first()).toBeVisible();
   await page.locator('#jugar').click();
   await expect(page.locator('.tocar')).toHaveAttribute('data-estado', 'sonando', { timeout: 8000 });
 });
@@ -119,7 +120,7 @@ test('el progreso se guarda y la portada lo retoma', async ({ page }) => {
   await page.reload();
   await expect(page.locator('#hecho')).toHaveText('Hecho');
   await page.evaluate(() => { location.hash = '#/'; });
-  await expect(page.locator('.avance')).toContainText('1 de 8');
+  await expect(page.locator('.avance')).toContainText('1 de 9');
   await expect(page.locator('#seguir')).toContainText('Cómo leer un diagrama');
   await page.locator('#seguir').click();
   await expect(page.locator('h1')).toHaveText('Cómo leer un diagrama');

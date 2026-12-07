@@ -1,6 +1,6 @@
 // Reproductor pequeño para lecciones y ritmos: un rasgueo sobre uno o varios acordes.
 import { icono, esc, rejilla } from '../ui.js';
-import { pulsosDeCompas } from '../musica.js';
+import { compasesSueltos } from '../musica.js';
 import { Reproductor } from '../reproductor.js';
 import { mantenerEncendida } from '../pantalla.js';
 import * as progreso from '../progreso.js';
@@ -23,8 +23,10 @@ export function practica(cont, datos, { compases, ritmo, bpm, elegirAcorde = fal
     </div>`;
   cont.append(caja);
 
-  const montar = (lista) => lista.map((c) => ({ pulsos: pulsosDeCompas(c, ritmo.compas) }));
-  const rep = new Reproductor({ compases: montar(compases), ritmo, bpm, acorde: datos.acorde });
+  // Con un ritmo de varios compases y un solo acorde, se repite el acorde para oír el ritmo entero.
+  const vueltas = Math.max(1, Math.round(ritmo.pasos.length / (ritmo.compas * ritmo.subdivision)));
+  const montar = (lista) => compasesSueltos(lista.length < vueltas ? Array(vueltas).fill(lista[0]) : lista, ritmo, datos.percusion(ritmo.percusion));
+  const rep = new Reproductor({ compases: montar(compases), bpm, acorde: datos.acorde });
   rep.repetir = true;
   rep.percusion = aj.percusion;
   rep.metronomo = aj.metronomo;

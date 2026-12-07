@@ -118,6 +118,20 @@ export default function afinador(cont) {
     if ($('#guia').textContent !== guia) $('#guia').textContent = guia;
   }
 
+  function cerrar() {
+    clearInterval(reloj);
+    fuente?.disconnect();
+    flujo?.getTracks().forEach((t) => t.stop());
+    fuente = flujo = null;
+    mantenerEncendida(false);
+  }
+  // Con la aplicación en segundo plano no se deja el micrófono abierto.
+  let reabrir = false;
+  const alOcultar = () => {
+    if (document.hidden) { reabrir = Boolean(flujo); cerrar(); } else if (reabrir && !flujo) { reabrir = false; abrir(); }
+  };
+  document.addEventListener('visibilitychange', alOcultar);
+
   $('.cuerdas').onclick = (e) => {
     const b = e.target.closest('[data-c]');
     if (!b) return;
@@ -140,9 +154,7 @@ export default function afinador(cont) {
   abrir();
   return () => {
     vivo = false;
-    clearInterval(reloj);
-    fuente?.disconnect();
-    flujo?.getTracks().forEach((t) => t.stop());
-    mantenerEncendida(false);
+    document.removeEventListener('visibilitychange', alOcultar);
+    cerrar();
   };
 }

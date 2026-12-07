@@ -2,13 +2,15 @@
 const VERSION = 'desarrollo';
 const CACHE = `guitarra-${VERSION}`;
 const ARCHIVOS = [
-  './', 'index.html', 'manifest.webmanifest', 'css/estilos.css', 'fonts/bricolage.woff2',
-  'icons/icono.svg', 'icons/icono-192.png', 'icons/icono-512.png', 'icons/icono-maskable-512.png',
-  'data/acordes.json', 'data/ritmos.json', 'data/lecciones.json', 'data/canciones.json',
-  'js/app.js', 'js/audio.js', 'js/datos.js', 'js/diagrama.js', 'js/ilustraciones.js', 'js/musica.js',
-  'js/pantalla.js', 'js/progreso.js', 'js/reproductor.js', 'js/sintesis.js', 'js/tono.js', 'js/ui.js',
-  'js/vistas/acordes.js', 'js/vistas/afinador.js', 'js/vistas/cambios.js', 'js/vistas/canciones.js',
-  'js/vistas/inicio.js', 'js/vistas/lecciones.js', 'js/vistas/practica.js', 'js/vistas/ritmos.js', 'js/vistas/tocar.js',
+  './', 'index.html', 'manifest.webmanifest', 'fonts/bricolage.woff2', 'css/estilos.css', 'icons/icono-192.png',
+  'icons/icono-512.png', 'icons/icono-maskable-512.png', 'icons/icono.svg', 'data/acordes.json', 'data/canciones.json',
+  'data/lecciones.json', 'data/riffs.json', 'data/ritmos.json', 'js/app.js', 'js/armonia.js', 'js/audio.js', 'js/biblioteca.js',
+  'js/datos.js', 'js/diagrama.js', 'js/ficha.js', 'js/ilustraciones.js', 'js/importador.js', 'js/musica.js', 'js/obra.js',
+  'js/original.js', 'js/pantalla.js', 'js/progreso.js', 'js/punteo.js', 'js/reproductor.js', 'js/sincronia.js', 'js/sintesis.js',
+  'js/tablatura.js', 'js/teclas.js', 'js/tono.js', 'js/transicion.js', 'js/ui.js', 'js/vistas/acordes.js', 'js/vistas/afinador.js',
+  'js/vistas/cambio.js', 'js/vistas/cambios.js', 'js/vistas/cancionero.js', 'js/vistas/canciones.js', 'js/vistas/hoja.js',
+  'js/vistas/importar.js', 'js/vistas/inicio.js', 'js/vistas/lecciones.js', 'js/vistas/original.js', 'js/vistas/practica.js',
+  'js/vistas/riffs.js', 'js/vistas/ritmos.js', 'js/vistas/tabla.js', 'js/vistas/tocar.js',
 ];
 
 self.addEventListener('install', (e) => {

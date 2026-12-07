@@ -1,29 +1,35 @@
 # De dónde sale cada canción
 
-Acordes y estructura contrastados en diciembre de 2026 entre varias transcripciones de aficionados (sobre todo LaCuerda, que reúne versiones de distintos autores, y Ultimate Guitar). Tempo y tono, con AcousticBrainz, Karaoke-Version y Hooktheory. Se ha buscado la versión fácil más fiel. El reparto de acordes por compás está deducido de esas transcripciones, que no traen barras de compás: es el dato menos seguro.
+Datos rehechos en diciembre de 2026 contrastando varias transcripciones y duraciones. **Nadie ha comprobado estos datos oyendo los discos**: salen de fuentes escritas, y varias pistas de Songsterr son automáticas. Cuando las fuentes no coinciden o faltan, se anota aquí lo supuesto.
 
-| Canción | Tono del disco | Cómo se toca aquí | Tempo | Seguridad |
-|---|---|---|---|---|
-| Un rayo de sol | Sol | Igual | 128 (Hooktheory) | Alta; la duración cuadra con el disco |
-| La chica de ayer | Sol | Igual, Sim fácil | 126, aproximado: solo hay medida de la versión de Antonio Vega (127) | Acordes, alta; tempo, media |
-| Cuéntame | Si | Sol con cejilla 4 | 130, entre 128 y 132 según fuente | Media |
-| Resistiré | Fam | Mim con cejilla 1 | 96 (dos fuentes) | Alta |
-| Maneras de vivir | La / Mi | Quintas de Mi, Re, La y Si | 125 (124 a 127) | Alta en acordes; estructura simplificada |
-| Devuélveme a mi chica | Rem | Lam con cejilla 5; se omite un paso cromático | 172 (dos fuentes) | Alta |
-| Cadillac solitario | Re | Sol con cejilla 7 | 130 (130 a 132) | Alta |
-| Insurrección | Do | Sol con cejilla 5 | 140 (139 a 141) | Alta |
-| Volando voy | La | Sol con cejilla 2 | 128 (AcousticBrainz) | Media: un cancionero da solo dos acordes y otro, tres; se usan los tres |
-| Como Camarón | Lam | Igual | 138 (135 a 141) | Estribillo, alta; estrofa, media |
-| Me quedo contigo | Sim | Lam con cejilla 2 | 132 (133) | Media |
-| La flaca | Lam | Igual, sin los acordes de paso difíciles | 103 (dos fuentes) | Media |
-| No dudaría | Do | Sol con cejilla 5 | 88 (Karaoke-Version); AcousticBrainz da 139, descartado porque a 88 cuadra la duración del disco | Media |
-| Anda, jaleo | Popular | Lam, con la cadencia andaluza | 150, orientativo | Popular: hay muchas versiones |
-| Los cuatro muleros | Popular | Re y La7 | 130, orientativo | Popular: hay muchas versiones |
+| Canción | Tempo y cejilla | Fuentes | Supuestos y simplificaciones |
+|---|---|---|---|
+| Un rayo de sol | 128 | Songsterr s4495077, LaCuerda, Hooktheory | Parada de 8 pulsos (la fuente da 10); rasgueo simplificado; intro y final supuestos |
+| La chica de ayer | 127 | Songsterr s77029 y s2259573, LaCuerda (versión 3), Karaoke-Version | Sim fácil; los 108 compases cuadran con el disco |
+| Cuéntame | 132, cejilla 4 | Songsterr s2543021, LaCuerda, Hooktheory | Final supuesto |
+| Resistiré | 96, cejilla 1 | Songsterr s623425, LaCuerda (versión 2), Karaoke-Version | |
+| Maneras de vivir | 126 | Songsterr s5585551, LaCuerda (Leño 2 y 3, Rosendo), Karaoke-Version | Final exacto supuesto |
+| Devuélveme a mi chica | 172, cejilla 5 | Songsterr s9463 y s601469, LaCuerda (2 y 3), Karaoke-Version | Las fuentes discrepan en dos acordes del estribillo: se deja Rem–Sol. Se omite un paso cromático |
+| Cadillac solitario | 130, cejilla 7 | Songsterr s906040 y s6485904, LaCuerda, Karaoke-Version, AcousticBrainz | |
+| Insurrección | 140, cejilla 5 | LaCuerda, Karaoke-Version, Muzikalia | Sin transcripción con compases: reparto deducido |
+| Volando voy | 128, cejilla 2 | LaCuerda, AcousticBrainz, Wikipedia, dlsi.ua.es | Reparto de secciones supuesto |
+| Como Camarón | 135 | LaCuerda, Karaoke-Version, La Musikalité | Reparto deducido |
+| Me quedo contigo | 133, cejilla 2 | LaCuerda, Ukulele-tabs, Karaoke-Version | Orden de las secciones supuesto |
+| La flaca | 103 | LaCuerda (3, 5 y 6), Klang.io, Karaoke-Version | Sin acordes de paso difíciles; coda más corta que la del disco |
+| No dudaría | 88, cejilla 5 | guitarra.antoniourdiales.es, guitarraycanto.com, LaCuerda, Karaoke-Version | Bajos Re/Fa♯ y Mim/Re simplificados |
+| Anda, jaleo | 150 | prim-verlag.de, IMSLP 878297, LaCuerda | Popular: hay muchas versiones |
+| Los cuatro muleros | 130 | descubrelamusica.com, musicatikitaka, acordesweb | Popular; acordes deducidos de la melodía |
+| La Tarara | 92 | anaprofemusic, descubrelamusica.com, Ukulele-tabs | Popular |
+| El vito | 180 | descubrelamusica.com, flutetunes.com, anaprofemusic, LaCuerda | Popular |
+
+Rumba (golpe apagado, remate, cajón y palmas): flamencoinside.com, guitarworld.com, richterguitar.com, sonytempleflamenco.blogspot.com, revistas.um.es.
+
+De las canciones protegidas solo se han tomado acordes, estructura, tempo y tipo de acompañamiento. Los punteos de `data/riffs.json` son ejercicios propios o melodías populares.
 
 ## Sustituciones
 
-- **Escuela de calor (Radio Futura) → Cadillac solitario (Loquillo y los Trogloditas).** Las transcripciones no coinciden y la canción se sostiene sobre un riff, que no se puede incluir. «Cadillac solitario» es rock español de la misma época, con cuatro acordes en rueda y versiones que coinciden.
+- **Escuela de calor (Radio Futura) → Cadillac solitario (Loquillo y los Trogloditas).** Las transcripciones no coinciden y la canción se sostiene sobre un riff, que no se puede incluir.
 
 ## Digitaciones
 
-Comprobadas con la base abierta [chords-db](https://github.com/tombatossals/chords-db) y, además, por cálculo: las pruebas verifican que cada digitación da exactamente las notas del acorde. Las quintas y Sim fácil no están en esa base y se validan solo por cálculo.
+Las pruebas verifican por cálculo que cada digitación da las notas del acorde. Las que no están en `data/acordes.json` las busca el generador (`js/armonia.js`) y se marcan como «generado».

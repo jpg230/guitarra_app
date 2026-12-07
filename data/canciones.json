@@ -1,208 +1,284 @@
 {
   "estilos": [
-    { "id": "espanola", "nombre": "Canción española" },
-    { "id": "rock", "nombre": "Rock fácil" },
-    { "id": "rumba", "nombre": "Rumba y flamenquito" },
-    { "id": "popular", "nombre": "Popular tradicional" }
+    {"id": "espanola", "nombre": "Canción española"},
+    {"id": "rock", "nombre": "Rock fácil"},
+    {"id": "rumba", "nombre": "Rumba y flamenquito"},
+    {"id": "popular", "nombre": "Popular tradicional"}
   ],
   "canciones": [
     {
       "id": "un-rayo-de-sol", "titulo": "Un rayo de sol", "interprete": "Los Diablos", "estilo": "espanola",
-      "dificultad": 1, "bpm": 128, "compas": 4, "cejilla": 0, "ritmo": "negras", "leccion": "rasgueos",
-      "nota": "Cambios muy repetidos y sin prisa: casi todos los acordes duran dos compases. Cuando salga con negras, prueba el rasgueo pop.",
+      "dificultad": 1, "bpm": 128, "compas": 4, "cejilla": 0, "ritmo": "yeye", "percusion": "yeye", "leccion": "rasgueos",
+      "nota": "Casi todos los acordes duran dos compases. Al acabar el coro la banda da un golpe en Sol y se calla: cuenta los ocho tiempos y vuelve a entrar.",
       "secciones": {
-        "coro": { "nombre": "Coro", "compases": ["re", "re", "sol", "sol", "re", "re", "sol", "sol", "do", "mim", "do", "mim", "re", "re", "sol", "sol"] },
-        "estrofa": { "nombre": "Estrofa", "compases": ["re", "re", "sol", "sol", "re", "re", "sol", "sol", "do", "mim", "do", "mim", "re", "re", "sol", "sol"] },
-        "puente": { "nombre": "Puente", "compases": ["lam", "lam", "mim", "mim", "lam", "lam", "re", "re"] }
+        "intro": {"nombre": "Intro", "dinamica": 0.8, "percusion": "pandereta", "compases": ["re", "re", "sol", "sol"]},
+        "coro": {"nombre": "Coro", "dinamica": 1.1, "redoble": false, "plato": true, "compases": ["re", "re", "sol", "sol", "re", "re", "sol", "do", "mim", "do", "mim re", "sol!", "x"]},
+        "estrofa": {"nombre": "Estrofa", "redoble": false, "compases": ["re", "re", "sol", "sol", "re", "re", "sol", "do", "mim", "do", "mim re", "sol!", "x"]},
+        "puente": {"nombre": "Puente", "redoble": false, "compases": ["lam", "lam", "mim", "mim", "lam", "lam", "re", "re!", "x"]},
+        "puente2": {"nombre": "Puente seguido", "compases": ["lam", "lam", "mim", "mim", "lam", "lam", "re", "re"]},
+        "final": {"nombre": "Final", "dinamica": 1.1, "plato": true, "compases": ["re", "re", "sol", "sol", "re", "re", "sol", "sol!"]}
       },
-      "estructura": ["coro", "estrofa", "puente", "coro", "puente", "puente", "coro"]
+      "estructura": ["intro", "coro", "estrofa", "puente", "coro", "puente2", "puente", "coro", "puente", "final"]
     },
     {
       "id": "la-chica-de-ayer", "titulo": "La chica de ayer", "interprete": "Nacha Pop", "estilo": "espanola",
-      "dificultad": 2, "bpm": 126, "compas": 4, "cejilla": 0, "ritmo": "pop", "leccion": "septimas",
-      "nota": "Todo acordes abiertos salvo Sim, que aquí va en su versión fácil.",
+      "dificultad": 2, "bpm": 127, "compas": 4, "cejilla": 0, "ritmo": "pop-golpe", "percusion": "pop", "leccion": "septimas",
+      "nota": "Todo acordes abiertos salvo Sim, que aquí va en su versión fácil. La intro es un arpegio, y el rasgueo lleva dos golpes apagados en los pulsos dos y cuatro.",
       "secciones": {
-        "intro": { "nombre": "Intro", "compases": ["sol", "lam", "sol", "lam", "sim-facil", "lam", "re", "do"] },
-        "estrofa": { "nombre": "Estrofa", "compases": ["sim-facil", "lam", "sol", "sol", "lam", "re", "do", "do", "sim-facil", "lam", "sol", "sol", "lam", "re", "do", "do"] },
-        "estribillo": { "nombre": "Estribillo", "compases": ["sol", "re", "do", "do", "sol", "re", "do", "do", "re", "do", "sol", "sol", "re", "do", "sol", "sol"] },
-        "instrumental": { "nombre": "Instrumental", "compases": ["re", "do", "sol", "sol", "re", "do", "sol", "sol"] },
-        "estribillo2": { "nombre": "Estribillo corto", "compases": ["sol", "re", "do", "do", "re", "do", "sol", "sol"] },
-        "final": { "nombre": "Final", "compases": ["re", "do", "sol", "sol", "re", "do", "sol", "sol", "re", "do", "sol", "sol", "re", "do", "sol", "sol"] }
+        "intro": {"nombre": "Intro", "ritmo": "arpegio", "percusion": "", "dinamica": 0.75, "compases": ["sol", "lam", "sol", "lam", "sol lam", "sol lam", "sol lam", "sol"]},
+        "intro2": {"nombre": "Entra la banda", "compases": ["sim-facil", "sim-facil", "lam", "lam", "re", "re", "do", "do"]},
+        "estrofa": {"nombre": "Estrofa", "compases": ["sim-facil", "lam", "sol", "sol", "lam", "re", "do", "do", "sim-facil", "lam", "sol", "sol", "lam", "re", "do", "do"]},
+        "estribillo": {"nombre": "Estribillo", "dinamica": 1.1, "percusion": "pop-fuerte", "plato": true, "compases": ["sol", "re", "do", "do", "sol", "re", "do", "do", "re", "do", "sol", "sol", "re", "do", "sol", "sol"]},
+        "solo": {"nombre": "Instrumental", "compases": ["re", "re", "do", "do", "sol", "re", "do", "do", "sol", "sim-facil", "do", "do", "sim-facil", "do", "sol", "re", "do", "sol", "re", "do", "do"]},
+        "estribillo2": {"nombre": "Estribillo corto", "dinamica": 1.1, "percusion": "pop-fuerte", "plato": true, "compases": ["sol", "re", "do", "do", "re", "do", "sol", "sol"]},
+        "final": {"nombre": "Final", "dinamica": 1.1, "percusion": "pop-fuerte", "compases": ["re", "do", "sol", "sol", "re", "do", "sol", "sol", "re", "do", "sol", "sol", "re", "do", "sol!"]}
       },
-      "estructura": ["intro", "estrofa", "estribillo", "estrofa", "instrumental", "estribillo2", "final"]
+      "estructura": ["intro", "intro2", "estrofa", "estribillo", "estrofa", "solo", "estribillo2", "final"]
     },
     {
       "id": "cuentame", "titulo": "Cuéntame", "interprete": "Fórmula V", "estilo": "espanola",
-      "dificultad": 3, "bpm": 130, "compas": 4, "cejilla": 4, "ritmo": "pop", "leccion": "septimas",
-      "nota": "Con cejilla en el traste 4 suena en el tono del disco (Si) usando acordes de Sol. Sin cejilla se toca igual, más grave.",
+      "dificultad": 3, "bpm": 132, "compas": 4, "cejilla": 4, "ritmo": "yeye", "percusion": "yeye", "leccion": "septimas",
+      "nota": "Con cejilla en el traste 4 suena en el tono del disco (Si) usando acordes de Sol. Empieza la guitarra sola y la banda entra a mitad de la estrofa. Ojo a los dos cortes: Mim y silencio antes del estribillo, y Sol y silencio al acabarlo.",
       "secciones": {
-        "intro": { "nombre": "Intro", "compases": ["sol", "sol", "sol", "sol"] },
-        "estrofa": { "nombre": "Estrofa", "compases": ["sol", "re", "do re", "sol", "sol", "re", "do re", "sol"] },
-        "previo": { "nombre": "Preestribillo", "compases": ["sim-facil", "mim", "sim-facil", "mim re"] },
-        "estribillo": { "nombre": "Estribillo", "compases": ["sol", "re", "do re", "sol", "sol", "re", "do re", "sol"] },
-        "puente": { "nombre": "Puente", "compases": ["mim", "fa-facil", "mim", "fa-facil", "re", "re", "re", "re"] }
+        "intro": {"nombre": "Intro", "percusion": "", "dinamica": 0.75, "compases": ["sol", "sol", "sol", "sol"]},
+        "estrofa1": {"nombre": "Estrofa, guitarra sola", "percusion": "", "dinamica": 0.75, "compases": ["sol", "sol", "re", "re", "do", "re", "sol", "sol"]},
+        "estrofa": {"nombre": "Estrofa con banda", "compases": ["sol", "sol", "re", "re", "do", "re", "sol", "sol"]},
+        "previo": {"nombre": "Preestribillo", "redoble": false, "compases": ["sim-facil", "mim", "sim-facil", "mim! x do re"]},
+        "estribillo": {"nombre": "Estribillo", "dinamica": 1.1, "plato": true, "redoble": false, "compases": ["sol", "re", "do re", "sol . do re", "sol", "re", "do re", "sol!", "x"]},
+        "estribillo2": {"nombre": "Estribillo abierto", "dinamica": 1.1, "plato": true, "compases": ["sol", "re", "do re", "sol . do re", "sol", "re", "do re"]},
+        "puente": {"nombre": "Puente", "redoble": false, "compases": ["mim", "mim", "fa-facil", "fa-facil", "mim", "mim", "fa-facil", "fa-facil", "re", "re", "re", "re", "re", "re", "re", "re! x do re"]},
+        "vuelta": {"nombre": "Estribillo y vuelta", "dinamica": 1.1, "plato": true, "compases": ["sol", "re", "do re", "sol . do re", "sol", "re", "do re", "sol . do re"]},
+        "final": {"nombre": "Último estribillo", "dinamica": 1.15, "plato": true, "compases": ["sol", "re", "do re", "sol . do re", "sol", "re", "do re", "sol!"]}
       },
-      "estructura": ["intro", "estrofa", "previo", "estribillo", "intro", "estrofa", "previo", "estribillo", "puente", "estribillo", "estribillo"]
+      "estructura": ["intro", "estrofa1", "estrofa", "previo", "estribillo", "estrofa", "estrofa", "previo", "estribillo2", "puente", "vuelta", "final"]
     },
     {
       "id": "resistire", "titulo": "Resistiré", "interprete": "Dúo Dinámico", "estilo": "espanola",
-      "dificultad": 2, "bpm": 96, "compas": 4, "cejilla": 1, "ritmo": "pop", "leccion": "septimas",
-      "nota": "Con cejilla en el traste 1 suena en el tono del disco (Fam). Es la canción ideal para soltarte con Si7.",
+      "dificultad": 2, "bpm": 96, "compas": 4, "cejilla": 1, "ritmo": "disco", "percusion": "disco", "leccion": "septimas",
+      "nota": "Con cejilla en el traste 1 suena en el tono del disco (Fam). La guitarra del disco va a contratiempo: apaga en el pulso y suena en la «y». Si se resiste, elige el rasgueo pop en las opciones.",
       "secciones": {
-        "intro": { "nombre": "Intro", "compases": ["mim", "re", "mim", "re"] },
-        "estrofa": { "nombre": "Estrofa", "compases": ["mim", "lam", "si7", "mim", "mim", "lam", "si7", "mim", "mim", "lam", "re7", "sol si7", "mim", "lam", "si7", "mim"] },
-        "media": { "nombre": "Media estrofa", "compases": ["mim", "lam", "re7", "sol si7", "mim", "lam", "si7", "mim"] },
-        "estribillo": { "nombre": "Estribillo", "compases": ["mi", "lam", "re7", "sol", "lam", "si7", "si7", "mim", "mi", "lam", "re7", "sol", "lam", "si7", "si7", "mim"] }
+        "intro": {"nombre": "Intro", "compases": ["mim", "mim", "re", "re", "mim", "mim", "re", "re"]},
+        "estrofa": {"nombre": "Estrofa", "dinamica": 0.85, "compases": ["mim", "lam", "re7", "mim si7", "mim", "lam", "si7", "mim", "mim", "lam", "re7", "sol si7", "mim", "lam", "si7", "mim"]},
+        "estribillo": {"nombre": "Estribillo", "dinamica": 1.1, "plato": true, "compases": ["mi", "lam", "re7", "sol", "mim", "si7", "si7", "mim", "mi", "lam", "re7", "sol", "mim", "si7", "si7", "si7"]},
+        "final": {"nombre": "Final", "plato": true, "compases": ["mim", "mim", "re", "re", "mim", "mim", "re", "re", "mim", "mim", "re", "re", "mim!"]}
       },
-      "estructura": ["intro", "estrofa", "estribillo", "intro", "estrofa", "estribillo", "intro", "media", "estribillo", "intro"]
+      "estructura": ["intro", "estrofa", "estribillo", "intro", "estrofa", "estribillo", "final"]
     },
     {
       "id": "maneras-de-vivir", "titulo": "Maneras de vivir", "interprete": "Leño", "estilo": "rock",
-      "dificultad": 2, "bpm": 125, "compas": 4, "cejilla": 0, "ritmo": "rock", "leccion": "rock",
-      "nota": "Todo en quintas. Cada frase es Mi5 y Re5 en un compás y La5 en el siguiente.",
+      "dificultad": 2, "bpm": 126, "compas": 4, "cejilla": 0, "ritmo": "rock-shuffle", "percusion": "shuffle", "leccion": "rock",
+      "nota": "Todo en quintas y con balanceo: las corcheas no son iguales, la primera dura el doble que la segunda. En el estribillo, donde hay una equis, apoya la mano y deja las cuerdas muertas.",
       "secciones": {
-        "intro": { "nombre": "Intro", "compases": ["mi5 re5", "la5", "mi5 re5", "la5", "mi5 re5", "la5", "mi5 re5", "la5"] },
-        "estrofa": { "nombre": "Estrofa", "compases": ["mi5 re5", "la5", "mi5 re5", "la5", "mi5 re5", "la5", "si5", "mi5"] },
-        "estribillo": { "nombre": "Estribillo", "compases": ["mi5 si5", "re5 la5", "mi5 si5", "re5 la5", "mi5 si5", "re5 la5", "si5", "si5"] },
-        "instrumental": { "nombre": "Instrumental", "compases": ["mi5 re5", "la5", "mi5 re5", "la5", "mi5 re5", "la5", "si5", "mi5"] }
+        "arranque": {"nombre": "Arranque", "ritmo": "rock-apagado", "percusion": "", "dinamica": 0.8, "compases": ["la5", "la5", "la5", "la5"]},
+        "intro": {"nombre": "Intro", "plato": true, "compases": ["mi5 re5", "la5", "mi5 re5", "la5", "mi5 re5", "la5", "mi5 re5", "la5"]},
+        "base": {"nombre": "Base", "compases": ["mi5 re5", "la5", "mi5 re5", "la5"]},
+        "estrofa": {"nombre": "Estrofa", "compases": ["mi5 re5", "la5", "mi5 re5", "la5", "mi5 re5", "la5", "si5", "mi5"]},
+        "estrofa10": {"nombre": "Estrofa con coletilla", "compases": ["mi5 re5", "la5", "mi5 re5", "la5", "mi5 re5", "la5", "si5", "mi5", "si5", "mi5"]},
+        "estribillo": {"nombre": "Estribillo", "dinamica": 1.1, "plato": true, "compases": ["mi5 . m si5", "m re5 m la5", "mi5 . m si5", "m re5 m la5", "mi5 . m si5", "m re5 m la5", "si5!", "si5!", "si5", "si5"]},
+        "solo": {"nombre": "Instrumental", "dinamica": 1.05, "compases": ["mi5 re5", "la5", "mi5 re5", "la5", "mi5 re5", "la5", "si5", "mi5", "mi5 re5", "la5", "mi5 re5", "la5", "mi5 re5", "la5", "si5", "mi5"]},
+        "estrofa14": {"nombre": "Estrofa con coletilla larga", "compases": ["mi5 re5", "la5", "mi5 re5", "la5", "mi5 re5", "la5", "si5", "mi5", "si5", "mi5", "si5", "mi5", "si5", "mi5"]},
+        "final": {"nombre": "Final", "dinamica": 1.1, "plato": true, "compases": ["mi5 re5", "la5", "mi5 re5", "la5", "mi5 re5", "la5", "mi5 re5", "la5", "mi5 re5", "la5", "mi5 re5", "la5", "mi5 re5", "la5", "mi5 re5", "la5!"]}
       },
-      "estructura": ["intro", "estrofa", "estrofa", "estribillo", "estrofa", "estrofa", "estribillo", "instrumental", "estrofa", "estrofa", "intro"]
+      "estructura": ["arranque", "intro", "estrofa", "estrofa10", "estribillo", "base", "estrofa", "estrofa10", "estribillo", "solo", "base", "estrofa", "estrofa14", "final"]
     },
     {
       "id": "devuelveme-a-mi-chica", "titulo": "Devuélveme a mi chica", "interprete": "Hombres G", "estilo": "rock",
-      "dificultad": 2, "bpm": 172, "compas": 4, "cejilla": 5, "ritmo": "negras", "leccion": "rumba",
-      "nota": "Con cejilla en el traste 5 suena en el tono del disco (Rem). Va deprisa, así que el rasgueo es solo abajo: empieza al 60 %.",
+      "dificultad": 2, "bpm": 172, "compas": 4, "cejilla": 5, "ritmo": "rock-cortado", "percusion": "rapida", "leccion": "rumba",
+      "nota": "Con cejilla en el traste 5 suena en el tono del disco (Rem). Va deprisa: empieza al 60 %. La primera estrofa es un solo golpe por acorde; en la segunda entra la banda.",
       "secciones": {
-        "intro": { "nombre": "Intro", "compases": ["lam", "lam", "mim", "mim", "lam", "lam", "mim", "mim"] },
-        "estrofa": { "nombre": "Estrofa", "compases": ["lam", "lam", "mim", "mim", "lam", "lam", "mim", "mim", "rem", "rem", "lam", "lam", "rem", "rem", "mim", "mim"] },
-        "estribillo": { "nombre": "Estribillo", "compases": ["fa-facil", "do", "fa-facil", "do", "fa-facil", "do", "rem", "sol"] },
-        "interludio": { "nombre": "Interludio", "compases": ["rem", "rem", "mim", "mim"] },
-        "final": { "nombre": "Final", "compases": ["lam"] }
+        "intro": {"nombre": "Intro", "redoble": false, "compases": ["lam!", ".", "mim!", ".", "lam!", ".", "mim!", "."]},
+        "estrofa1": {"nombre": "Estrofa a golpes", "compases": ["lam!", ".", "mim!", ".", "lam!", ".", "mim!", ".", "rem!", ".", "lam!", ".", "rem!", ".", "mim", "mim"]},
+        "estrofa": {"nombre": "Estrofa con banda", "compases": ["lam", "lam", "mim", "mim", "lam", "lam", "mim", "mim", "rem", "rem", "lam", "lam", "rem", "rem", "mim", "mim"]},
+        "estribillo": {"nombre": "Estribillo", "ritmo": "negras", "percusion": "rock-fuerte", "dinamica": 1.1, "plato": true, "compases": ["fa-facil", "do", "fa-facil", "do", "fa-facil", "do", "rem", "sol"]},
+        "solo": {"nombre": "Instrumental", "compases": ["lam", "lam", "mim", "mim", "lam", "lam", "mim", "mim", "rem", "rem", "lam", "lam", "rem", "rem", "mim", "mim"]},
+        "final": {"nombre": "Final", "ritmo": "negras", "compases": ["rem", "mim sol", "lam!"]}
       },
-      "estructura": ["intro", "estrofa", "estrofa", "estribillo", "estribillo", "interludio", "estrofa", "estrofa", "estribillo", "estribillo", "estribillo", "estribillo", "final"]
+      "estructura": ["intro", "estrofa1", "estrofa", "estribillo", "estribillo", "solo", "estrofa", "estrofa", "estribillo", "estribillo", "estribillo", "estribillo", "final"]
     },
     {
       "id": "cadillac-solitario", "titulo": "Cadillac solitario", "interprete": "Loquillo y los Trogloditas", "estilo": "rock",
-      "dificultad": 1, "bpm": 130, "compas": 4, "cejilla": 7, "ritmo": "pop", "leccion": "rasgueos",
-      "nota": "Cuatro acordes en rueda. Con cejilla en el traste 7 suena en el tono del disco (Re); sin cejilla, más grave y más cómoda de pisar.",
+      "dificultad": 1, "bpm": 130, "compas": 4, "cejilla": 7, "ritmo": "rock-rasgueado", "percusion": "rock-fuerte", "leccion": "rasgueos",
+      "nota": "Cuatro acordes en rueda. Con cejilla en el traste 7 suena en el tono del disco (Re); sin cejilla, más grave y más cómoda de pisar. En el estribillo, algunos acordes entran un poco antes del compás: si te lías, cámbialos en el uno.",
       "secciones": {
-        "intro": { "nombre": "Intro", "compases": ["sol", "re", "sol", "re"] },
-        "estrofa": { "nombre": "Estrofa", "compases": ["sol", "re", "mim", "do", "sol", "re", "mim", "do", "sol", "re", "mim", "do", "sol", "re", "mim", "do"] },
-        "estribillo": { "nombre": "Estribillo", "compases": ["mim", "do", "mim", "do", "sol", "re", "mim", "do", "mim", "do", "mim", "do", "sol", "re", "mim", "do"] },
-        "estrofa2": { "nombre": "Estrofa corta", "compases": ["sol", "re", "mim", "do", "sol", "re", "mim", "do"] },
-        "final": { "nombre": "Final", "compases": ["sol", "re", "mim", "do", "sol", "re", "mim", "do", "sol", "re", "mim", "do", "sol", "re", "mim", "do"] }
+        "intro": {"nombre": "Intro", "ritmo": "arpegio", "percusion": "", "dinamica": 0.7, "compases": ["sol", "sol", "re", "re"]},
+        "estrofa": {"nombre": "Estrofa", "ritmo": "arpegio", "percusion": "pop-suave", "dinamica": 0.75, "compases": ["sol", "re", "mim", "do", "sol", "re", "mim", "do", "sol", "re", "mim", "do", "sol", "re", "mim", "do"]},
+        "estribillo": {"nombre": "Estribillo", "dinamica": 1.1, "plato": true, "compases": ["mim . . . . . . do", ".", "mim . . . . . . do", ".", "sol . . . . . . re", ".", "mim . . . . . . do", ".", "mim . . . . . . do", ".", "mim . . . . . . do", ".", "sol . . . . . . re", ".", "mim . . . . . . do", "."]},
+        "estrofa2": {"nombre": "Estrofa corta", "ritmo": "balada", "percusion": "pop-suave", "dinamica": 0.85, "compases": ["sol", "re", "mim", "do", "sol", "re", "mim", "do"]},
+        "suave": {"nombre": "Final tranquilo", "ritmo": "balada", "percusion": "pop-suave", "dinamica": 0.7, "compases": ["sol", "re", "mim", "do", "sol", "re", "mim", "do", "sol", "re", "mim", "do", "sol", "re", "mim", "do"]},
+        "fuerte": {"nombre": "Final a tope", "dinamica": 1.15, "plato": true, "compases": ["sol", "re", "mim", "do", "sol", "re", "mim", "do"]},
+        "final": {"nombre": "Cierre", "compases": ["sol!"]}
       },
-      "estructura": ["intro", "estrofa", "estribillo", "estrofa2", "estribillo", "final", "final"]
+      "estructura": ["intro", "estrofa", "estribillo", "estrofa2", "estribillo", "suave", "fuerte", "fuerte", "fuerte", "fuerte", "fuerte", "final"]
     },
     {
       "id": "insurreccion", "titulo": "Insurrección", "interprete": "El Último de la Fila", "estilo": "rock",
-      "dificultad": 2, "bpm": 140, "compas": 4, "cejilla": 5, "ritmo": "pop", "leccion": "septimas",
-      "nota": "Con cejilla en el traste 5 suena en el tono del disco (Do). Casi todo es ir y volver entre Sol y Do.",
+      "dificultad": 2, "bpm": 140, "compas": 4, "cejilla": 5, "ritmo": "pop", "percusion": "pop", "leccion": "septimas",
+      "nota": "Con cejilla en el traste 5 suena en el tono del disco (Do). Casi todo es ir y volver entre Sol y Do: bajos alternos en la estrofa y rasgueo lleno en el estribillo.",
       "secciones": {
-        "intro": { "nombre": "Intro", "compases": ["sol", "do", "sol", "do", "sol", "do", "sol", "do"] },
-        "estrofa": { "nombre": "Estrofa", "compases": ["sol", "do", "sol", "do", "sol", "do", "sol", "do", "sol", "do", "sim-facil", "re"] },
-        "estrofa2": { "nombre": "Segunda parte", "compases": ["sol", "do", "sol", "do", "sol", "do", "sim-facil", "re", "sol", "do", "sol", "do"] },
-        "estribillo": { "nombre": "Estribillo", "compases": ["re", "do", "re", "do", "sol", "do", "sol", "do"] },
-        "media": { "nombre": "Estrofa corta", "compases": ["sol", "do", "sol", "do", "sol", "do", "sim-facil", "re"] }
+        "intro": {"nombre": "Intro", "compases": ["sol", "do", "sol", "do", "sol", "do", "sol", "do"]},
+        "estrofa": {"nombre": "Estrofa", "ritmo": "bajo-alterno", "percusion": "pop-suave", "dinamica": 0.8, "compases": ["sol", "do", "sol", "do", "sol", "do", "sol", "do", "sol", "do", "sim-facil", "re"]},
+        "estrofa2": {"nombre": "Segunda parte", "dinamica": 0.95, "compases": ["sol", "do", "sol", "do", "sol", "do", "sim-facil", "re", "sol", "do", "sol", "do"]},
+        "estribillo": {"nombre": "Estribillo", "dinamica": 1.1, "percusion": "pop-fuerte", "plato": true, "compases": ["re", "do", "re", "do", "sol", "do", "sol", "do"]},
+        "media": {"nombre": "Estrofa corta", "ritmo": "bajo-alterno", "percusion": "pop-suave", "dinamica": 0.8, "compases": ["sol", "do", "sol", "do", "sol", "do", "sim-facil", "re"]},
+        "final": {"nombre": "Final", "dinamica": 1.05, "plato": true, "compases": ["sol", "do", "sol", "do", "sol", "do", "sol", "do", "sol!"]}
       },
-      "estructura": ["intro", "estrofa", "estrofa2", "estribillo", "media", "estrofa2", "estribillo", "intro"]
+      "estructura": ["intro", "estrofa", "estrofa2", "estribillo", "media", "estrofa2", "estribillo", "final"]
     },
     {
       "id": "volando-voy", "titulo": "Volando voy", "interprete": "Camarón de la Isla", "estilo": "rumba",
-      "dificultad": 2, "bpm": 128, "compas": 4, "cejilla": 2, "ritmo": "rumba-facil", "leccion": "septimas",
-      "nota": "Con cejilla en el traste 2 suena en el tono del disco (La). Tres acordes que no paran de girar; empieza al 50 %.",
+      "dificultad": 2, "bpm": 128, "compas": 4, "cejilla": 2, "ritmo": "rumba-facil", "percusion": "rumba", "leccion": "rumba",
+      "nota": "Con cejilla en el traste 2 suena en el tono del disco (La). Tres acordes que no paran de girar; empieza al 50 %. El final lleva un remate de dedos.",
       "secciones": {
-        "intro": { "nombre": "Intro", "compases": ["lam re7", "sol", "lam re7", "sol"] },
-        "estribillo": { "nombre": "Estribillo", "compases": ["lam re7", "sol", "lam re7", "sol", "lam re7", "sol", "lam re7", "sol"] },
-        "estrofa": { "nombre": "Estrofa", "compases": ["lam re7", "sol", "lam re7", "sol", "lam re7", "sol", "lam re7", "sol"] }
+        "intro": {"nombre": "Intro", "percusion": "palmas", "dinamica": 0.8, "compases": ["lam re7", "sol", "lam re7", "sol"]},
+        "estribillo": {"nombre": "Estribillo", "ritmo": "rumba", "percusion": "rumba-fuerte", "dinamica": 1.1, "plato": true, "compases": ["lam re7", "sol", "lam re7", "sol", "lam re7", "sol", "lam re7", "sol"]},
+        "estrofa": {"nombre": "Estrofa", "dinamica": 0.85, "compases": ["lam re7", "sol", "lam re7", "sol", "lam re7", "sol", "lam re7", "sol"]},
+        "instrumental": {"nombre": "Instrumental", "ritmo": "rumba", "dinamica": 0.95, "compases": ["lam re7", "sol", "lam re7", "sol", "lam re7", "sol", "lam re7", "sol"]},
+        "final": {"nombre": "Final", "ritmo": "rumba-remate", "percusion": "rumba-fuerte", "dinamica": 1.1, "plato": true, "compases": ["lam re7", "sol", "lam re7", "sol", "lam re7", "sol", "lam re7", "sol!"]}
       },
-      "estructura": ["intro", "estribillo", "estrofa", "estrofa", "estrofa", "intro", "estribillo", "estrofa", "estrofa", "estrofa", "estribillo"]
+      "estructura": ["intro", "estribillo", "estrofa", "estrofa", "estrofa", "estribillo", "instrumental", "estribillo", "estrofa", "estrofa", "estrofa", "estribillo", "estribillo", "final"]
     },
     {
       "id": "como-camaron", "titulo": "Como Camarón", "interprete": "Estopa", "estilo": "rumba",
-      "dificultad": 3, "bpm": 138, "compas": 4, "cejilla": 0, "ritmo": "rumba", "leccion": "rumba",
-      "nota": "La cadencia andaluza a ritmo de rumba. Estrofa tranquila y estribillo con un acorde por compás: practica el estribillo en bucle.",
+      "dificultad": 3, "bpm": 135, "compas": 4, "cejilla": 0, "ritmo": "rumba", "percusion": "rumba", "leccion": "rumba",
+      "nota": "La cadencia andaluza a ritmo de rumba. Intro arpegiada, estrofa tranquila que se corta en Mi y estribillo con un acorde por compás: practica el estribillo en bucle.",
       "secciones": {
-        "intro": { "nombre": "Intro", "compases": ["lam", "mim", "fa-facil", "mi"] },
-        "estrofa": { "nombre": "Estrofa", "compases": ["lam", "lam", "lam", "lam", "lam", "lam", "sol", "sol", "fa-facil", "fa-facil", "mi", "mi"] },
-        "estribillo": { "nombre": "Estribillo", "compases": ["fa-facil", "sol", "mim", "lam", "fa-facil", "sol", "mim", "fa-facil sol", "lam", "mim", "fa-facil", "sol", "lam", "mim", "fa-facil", "sol", "fa-facil", "sol", "mim", "fa-facil"] },
-        "puente": { "nombre": "Puente", "compases": ["fa-facil", "sol", "mim", "lam", "fa-facil", "sol", "mim", "lam", "fa-facil", "sol", "mim", "fa-facil", "fa-facil", "sol", "mim", "fa-facil"] },
-        "final": { "nombre": "Final", "compases": ["lam", "lam"] }
+        "intro": {"nombre": "Intro", "ritmo": "arpegio", "percusion": "", "dinamica": 0.75, "compases": ["lam", "mim", "fa-facil", "mi"]},
+        "estrofa": {"nombre": "Estrofa", "ritmo": "rumba-facil", "percusion": "rumba", "dinamica": 0.85, "redoble": false, "compases": ["lam", "lam", "lam", "lam", "lam", "lam", "sol", "mim", "fa-facil", "fa-facil", "mi", "mi!"]},
+        "estribillo": {"nombre": "Estribillo", "ritmo": "ventilador", "percusion": "rumba-fuerte", "dinamica": 1.1, "plato": true, "compases": ["fa-facil", "sol", "mim", "lam", "fa-facil", "sol", "mim", "fa-facil sol", "lam", "mim", "fa-facil", "sol", "lam", "mim", "fa-facil", "sol", "fa-facil", "sol", "mim", "fa-facil"]},
+        "puente": {"nombre": "Puente", "compases": ["fa-facil", "sol", "mim", "lam", "fa-facil", "sol", "mim", "fa-facil", "fa-facil", "sol", "mim", "fa-facil", "fa-facil", "sol", "mim", "fa-facil"]},
+        "final": {"nombre": "Final", "ritmo": "rumba-remate", "compases": ["lam", "lam!"]}
       },
       "estructura": ["intro", "estrofa", "estribillo", "intro", "estrofa", "estribillo", "puente", "estribillo", "final"]
     },
     {
       "id": "me-quedo-contigo", "titulo": "Me quedo contigo", "interprete": "Los Chunguitos", "estilo": "rumba",
-      "dificultad": 2, "bpm": 132, "compas": 4, "cejilla": 2, "ritmo": "rumba-facil", "leccion": "rumba",
-      "nota": "Con cejilla en el traste 2 suena en el tono del disco (Sim). Acordes de dos compases: da tiempo a colocar la mano.",
+      "dificultad": 2, "bpm": 133, "compas": 4, "cejilla": 2, "ritmo": "rumba-facil", "percusion": "rumba", "leccion": "rumba",
+      "nota": "Con cejilla en el traste 2 suena en el tono del disco (Sim). Acordes de dos compases: da tiempo a colocar la mano. La estrofa se arpegia y el estribillo se rasguea.",
       "secciones": {
-        "intro": { "nombre": "Intro", "compases": ["lam", "lam", "mi", "mi"] },
-        "estrofa": { "nombre": "Estrofa", "compases": ["lam", "lam", "fa-facil", "fa-facil", "sol", "sol", "do", "fa-facil", "mi", "mi"] },
-        "estribillo": { "nombre": "Estribillo", "compases": ["sol", "sol", "lam", "lam", "sol", "sol", "lam", "lam", "sol", "sol", "lam", "lam", "fa-facil", "fa-facil", "mi", "mi"] }
+        "intro": {"nombre": "Intro", "ritmo": "arpegio", "percusion": "", "dinamica": 0.75, "compases": ["lam", "lam", "mi", "mi"]},
+        "estrofa": {"nombre": "Estrofa", "ritmo": "arpegio", "percusion": "palmas", "dinamica": 0.8, "compases": ["lam", "lam", "fa-facil", "fa-facil", "sol", "sol", "do", "fa-facil", "mi", "mi"]},
+        "estrofa2": {"nombre": "Estrofa rasgueada", "dinamica": 0.9, "compases": ["lam", "lam", "fa-facil", "fa-facil", "sol", "sol", "do", "fa-facil", "mi", "mi"]},
+        "estribillo": {"nombre": "Estribillo", "ritmo": "rumba", "percusion": "rumba-fuerte", "dinamica": 1.1, "plato": true, "compases": ["sol", "sol", "lam", "lam", "sol", "sol", "lam", "lam", "sol", "sol", "lam", "lam", "fa-facil", "fa-facil", "mi", "mi"]},
+        "instrumental": {"nombre": "Instrumental", "ritmo": "rumba", "compases": ["lam", "lam", "fa-facil", "fa-facil", "sol", "sol", "do", "fa-facil", "mi", "mi"]},
+        "final": {"nombre": "Final", "ritmo": "rumba-remate", "compases": ["lam", "lam!"]}
       },
-      "estructura": ["intro", "estrofa", "estrofa", "estribillo", "estrofa", "estrofa", "estribillo"]
+      "estructura": ["intro", "estrofa", "estrofa2", "estribillo", "intro", "estrofa", "estrofa2", "estribillo", "instrumental", "estribillo", "estribillo", "final"]
     },
     {
       "id": "la-flaca", "titulo": "La flaca", "interprete": "Jarabe de Palo", "estilo": "rumba",
-      "dificultad": 3, "bpm": 103, "compas": 4, "cejilla": 0, "ritmo": "pop", "leccion": "septimas",
-      "nota": "La más variada de la lista: mezcla séptimas y Fa. Va despacio, y eso ayuda.",
+      "dificultad": 3, "bpm": 103, "compas": 4, "cejilla": 0, "ritmo": "pop", "percusion": "latina", "leccion": "septimas",
+      "nota": "La más variada de la lista: mezcla séptimas y Fa. Va despacio, y eso ayuda. Es más rock latino que rumba: batería con un toque de percusión.",
       "secciones": {
-        "intro": { "nombre": "Intro", "compases": ["lam", "mi7", "re7", "re7"] },
-        "estrofa": { "nombre": "Estrofa", "compases": ["lam", "mi7", "re7", "do mi7", "lam", "mi7", "re7", "fa-facil mi7", "fa-facil sol", "lam"] },
-        "estribillo": { "nombre": "Estribillo", "compases": ["fa-facil", "sol", "lam", "re7", "fa-facil", "sol", "lam", "re7", "fa-facil", "sol", "lam", "lam"] },
-        "final": { "nombre": "Final", "compases": ["si7 mi7", "fa-facil sol", "si7 mi7", "fa-facil sol", "si7 mi7", "lam", "si7 mi7", "lam"] }
+        "intro": {"nombre": "Intro", "dinamica": 0.85, "compases": ["lam", "mi7", "re7", "re7"]},
+        "estrofa": {"nombre": "Estrofa", "dinamica": 0.85, "compases": ["lam", "mi7", "re7", "do mi7", "lam", "mi7", "re7", "fa-facil mi7", "fa-facil . . sol", "lam mi7"]},
+        "estrofa2": {"nombre": "Estrofa antes del estribillo", "dinamica": 0.95, "compases": ["lam", "mi7", "re7", "do mi7", "lam", "mi7", "re7", "fa-facil mi7", "fa-facil . . sol", "lam re7"]},
+        "estribillo": {"nombre": "Estribillo", "dinamica": 1.1, "plato": true, "compases": ["fa-facil", "sol", "lam", "re7", "fa-facil", "sol", "lam", "re7", "fa-facil", "sol", "lam", "lam"]},
+        "coda": {"nombre": "Coda", "dinamica": 1.05, "compases": ["si7 mi7", "fa-facil sol", "si7 mi7", "fa-facil sol", "si7 mi7", "fa-facil sol", "si7 mi7", "lam"]},
+        "final": {"nombre": "Final", "compases": ["si7 mi7", "fa-facil sol", "si7 mi7", "lam!"]}
       },
-      "estructura": ["intro", "estrofa", "estrofa", "estribillo", "estrofa", "estribillo", "final"]
+      "estructura": ["intro", "estrofa", "estrofa2", "estribillo", "intro", "estrofa2", "estribillo", "coda", "coda", "coda", "coda", "coda", "final"]
     },
     {
       "id": "no-dudaria", "titulo": "No dudaría", "interprete": "Antonio Flores", "estilo": "rumba",
-      "dificultad": 1, "bpm": 88, "compas": 4, "cejilla": 5, "ritmo": "balada", "leccion": "rasgueos",
-      "nota": "Con cejilla en el traste 5 suena en el tono del disco (Do). La mejor para empezar: lenta y con cuatro acordes básicos.",
+      "dificultad": 1, "bpm": 88, "compas": 4, "cejilla": 5, "ritmo": "balada", "percusion": "balada", "leccion": "rasgueos",
+      "nota": "Con cejilla en el traste 5 suena en el tono del disco (Do). La mejor para empezar: lenta y con cuatro acordes básicos. Empieza arpegiando y acaba rasgueando.",
       "secciones": {
-        "intro": { "nombre": "Intro", "compases": ["do", "re", "sol", "sol"] },
-        "estrofa": { "nombre": "Estrofa", "compases": ["sol", "sol", "re", "re", "do", "re", "sol", "sol"] },
-        "estribillo": { "nombre": "Estribillo", "compases": ["do", "re", "sol", "mim", "do", "re", "sol", "sol"] }
+        "intro": {"nombre": "Intro", "ritmo": "arpegio", "percusion": "", "dinamica": 0.75, "compases": ["do", "re", "sol", "sol"]},
+        "estrofa1": {"nombre": "Estrofa en arpegio", "ritmo": "arpegio", "percusion": "", "dinamica": 0.75, "compases": ["sol", "sol", "re", "re", "do", "re", "sol", "sol"]},
+        "estrofa": {"nombre": "Estrofa", "dinamica": 0.9, "compases": ["sol", "sol", "re", "re", "do", "re", "sol", "sol"]},
+        "estribillo": {"nombre": "Estribillo", "percusion": "balada-fuerte", "dinamica": 1.1, "plato": true, "compases": ["do", "re", "sol re", "mim", "do", "re", "sol", "sol"]},
+        "coletilla": {"nombre": "Coletilla", "percusion": "balada-fuerte", "redoble": false, "compases": ["do re", "sol"]},
+        "final": {"nombre": "Final", "percusion": "balada-fuerte", "compases": ["do re", "sol", "do re", "sol!"]}
       },
-      "estructura": ["intro", "estrofa", "estrofa", "estribillo", "estribillo", "intro", "estrofa", "estrofa", "estribillo", "estribillo", "intro"]
+      "estructura": ["intro", "estrofa1", "estrofa", "estribillo", "estribillo", "coletilla", "coletilla", "estrofa", "estrofa", "estribillo", "estribillo", "coletilla", "coletilla", "final"]
     },
     {
       "id": "anda-jaleo", "titulo": "Anda, jaleo", "interprete": "Popular (recogida por García Lorca)", "estilo": "popular", "tradicional": true,
-      "dificultad": 2, "bpm": 150, "compas": 3, "cejilla": 0, "ritmo": "vals", "leccion": "rumba",
-      "nota": "La cadencia andaluza en compás de tres. Cada acorde dura dos compases.",
+      "dificultad": 2, "bpm": 150, "compas": 3, "cejilla": 0, "ritmo": "vals", "percusion": "popular-tres", "leccion": "rumba",
+      "nota": "La cadencia andaluza en compás de tres. Cada acorde dura dos compases. Cuando la tengas, aprende también su melodía en Punteos.",
       "secciones": {
-        "intro": { "nombre": "Intro", "compases": ["lam", "sol", "fa-facil", "mi"] },
-        "copla": { "nombre": "Copla", "compases": ["lam", "lam", "sol", "sol", "mi", "mi", "lam", "lam", "fa-facil", "fa-facil", "mi", "mi", "lam", "lam", "sol", "sol", "mi", "mi", "lam", "lam", "fa-facil", "fa-facil", "mi", "mi"] },
-        "estribillo": { "nombre": "Estribillo", "compases": ["mi", "mi", "mi", "mi", "lam", "lam", "sol", "sol", "mi", "mi", "lam", "lam", "fa-facil", "fa-facil", "mi", "mi"] }
+        "intro": {"nombre": "Intro", "ritmo": "arpegio-tres", "percusion": "", "dinamica": 0.8, "compases": ["lam", "sol", "fa-facil", "mi"]},
+        "copla": {"nombre": "Copla", "compases": ["lam", "lam", "sol", "sol", "mi", "mi", "lam", "lam", "fa-facil", "fa-facil", "mi", "mi", "lam", "lam", "sol", "sol", "mi", "mi", "lam", "lam", "fa-facil", "fa-facil", "mi", "mi"]},
+        "estribillo": {"nombre": "Estribillo", "dinamica": 1.1, "plato": true, "compases": ["mi", "mi", "mi", "mi", "lam", "lam", "sol", "sol", "mi", "mi", "lam", "lam", "fa-facil", "fa-facil", "mi", "mi"]},
+        "final": {"nombre": "Final", "compases": ["lam", "sol", "fa-facil", "mi!"]}
       },
       "estructura": [
         "intro",
-        { "seccion": "copla", "letra": ["Yo me subí a un pino verde", "por ver si la divisaba,", "por ver si la divisaba,", "y solo divisé el polvo", "del coche que la llevaba,", "del coche que la llevaba."] },
-        { "seccion": "estribillo", "letra": ["Anda, jaleo, jaleo:", "ya se acabó el alboroto", "y vamos al tiroteo,", "y vamos al tiroteo."] },
-        { "seccion": "copla", "letra": ["No salgas, paloma, al campo,", "mira que soy cazador,", "mira que soy cazador,", "y si te tiro y te mato", "para mí será el dolor,", "para mí será el quebranto."] },
-        { "seccion": "estribillo", "letra": ["Anda, jaleo, jaleo:", "ya se acabó el alboroto", "y vamos al tiroteo,", "y vamos al tiroteo."] },
-        { "seccion": "copla", "letra": ["En la calle de los Muros", "han matado una paloma,", "han matado una paloma.", "Yo cortaré con mis manos", "las flores de su corona,", "las flores de su corona."] },
-        { "seccion": "estribillo", "letra": ["Anda, jaleo, jaleo:", "ya se acabó el alboroto", "y vamos al tiroteo,", "y vamos al tiroteo."] }
+        {"seccion": "copla", "versos": ["[Am]Yo me subí a un pino [G]verde", "por ver [E]si la divi[Am]saba,", "por ver [Fmaj7]si la divi[E]saba,", "[Am]y solo divisé el [G]polvo", "del co[E]che que la lle[Am]vaba,", "del co[Fmaj7]che que la lle[E]vaba."]},
+        {"seccion": "estribillo", "versos": ["[E]Anda, jaleo, jaleo:", "[Am]ya se acabó el albo[G]roto", "y va[E]mos al tiro[Am]teo,", "y va[Fmaj7]mos al tiro[E]teo."]},
+        {"seccion": "copla", "versos": ["[Am]No salgas, paloma, al [G]campo,", "mira [E]que soy caza[Am]dor,", "mira [Fmaj7]que soy caza[E]dor,", "[Am]y si te tiro y te [G]mato", "para [E]mí será el do[Am]lor,", "para [Fmaj7]mí será el que[E]branto."]},
+        {"seccion": "estribillo", "versos": ["[E]Anda, jaleo, jaleo:", "[Am]ya se acabó el albo[G]roto", "y va[E]mos al tiro[Am]teo,", "y va[Fmaj7]mos al tiro[E]teo."]},
+        {"seccion": "copla", "versos": ["[Am]En la calle de los [G]Muros", "han ma[E]tado una pa[Am]loma,", "han ma[Fmaj7]tado una pa[E]loma.", "[Am]Yo cortaré con mis [G]manos", "las flo[E]res de su co[Am]rona,", "las flo[Fmaj7]res de su co[E]rona."]},
+        {"seccion": "estribillo", "versos": ["[E]Anda, jaleo, jaleo:", "[Am]ya se acabó el albo[G]roto", "y va[E]mos al tiro[Am]teo,", "y va[Fmaj7]mos al tiro[E]teo."]},
+        "final"
       ]
     },
     {
       "id": "los-cuatro-muleros", "titulo": "Los cuatro muleros", "interprete": "Popular (recogida por García Lorca)", "estilo": "popular", "tradicional": true,
-      "dificultad": 1, "bpm": 130, "compas": 3, "cejilla": 0, "ritmo": "vals", "leccion": "rasgueos",
-      "nota": "Dos acordes: Re y La7. La7 es La quitando el dedo del centro.",
+      "dificultad": 1, "bpm": 130, "compas": 3, "cejilla": 0, "ritmo": "vals", "percusion": "popular-tres", "leccion": "rasgueos",
+      "nota": "Dos acordes: Re y La7. La7 es La quitando el dedo del centro. La melodía está en Punteos.",
       "secciones": {
-        "intro": { "nombre": "Intro", "compases": ["re", "la7", "re", "re"] },
-        "copla": { "nombre": "Copla", "compases": ["re", "re", "re", "re", "la7", "la7", "re", "la7", "la7", "re", "la7", "re"] }
+        "intro": {"nombre": "Intro", "compases": ["re", "la7", "re", "re"]},
+        "copla": {"nombre": "Copla", "compases": ["re", "re", "re", "re", "re", "re", "re", "re", "la7", "la7", "re", "la7", "re", "la7", "la7", "la7", "re", "re"]},
+        "final": {"nombre": "Final", "compases": ["re", "la7", "re!"]}
       },
       "estructura": [
         "intro",
-        { "seccion": "copla", "letra": ["De los cuatro muleros,", "de los cuatro muleros,", "de los cuatro muleros, mamita mía,", "que van al agua, que van al agua."] },
-        { "seccion": "copla", "letra": ["El de la mula torda,", "el de la mula torda,", "el de la mula torda, mamita mía,", "me roba el alma, me roba el alma."] },
+        {"seccion": "copla", "versos": ["[D]De los cuatro muleros,", "de los cuatro muleros,", "[A7]de los cuatro mu[D]leros, ma[A7]mita [D]mía,", "que [A7]van al agua, que van al [D]agua."]},
+        {"seccion": "copla", "versos": ["[D]El de la mula torda,", "el de la mula torda,", "[A7]el de la mula [D]torda, ma[A7]mita [D]mía,", "me [A7]roba el alma, me roba el [D]alma."]},
         "intro",
-        { "seccion": "copla", "letra": ["De los cuatro muleros,", "de los cuatro muleros,", "de los cuatro muleros, mamita mía,", "que van al río, que van al río."] },
-        { "seccion": "copla", "letra": ["El de la mula torda,", "el de la mula torda,", "el de la mula torda, mamita mía,", "es mi marío, es mi marío."] },
+        {"seccion": "copla", "versos": ["[D]De los cuatro muleros,", "de los cuatro muleros,", "[A7]de los cuatro mu[D]leros, ma[A7]mita [D]mía,", "que [A7]van al río, que van al [D]río."]},
+        {"seccion": "copla", "versos": ["[D]El de la mula torda,", "el de la mula torda,", "[A7]el de la mula [D]torda, ma[A7]mita [D]mía,", "es [A7]mi marío, es mi ma[D]río."]},
         "intro",
-        { "seccion": "copla", "letra": ["¿A qué buscas la lumbre,", "a qué buscas la lumbre,", "a qué buscas la lumbre, mamita mía,", "la calle arriba, la calle arriba,"] },
-        { "seccion": "copla", "letra": ["si de tu cara sale,", "si de tu cara sale,", "si de tu cara sale, mamita mía,", "la brasa viva, la brasa viva?"] },
-        "intro"
+        {"seccion": "copla", "versos": ["[D]¿A qué buscas la lumbre,", "a qué buscas la lumbre,", "[A7]a qué buscas la [D]lumbre, ma[A7]mita [D]mía,", "la [A7]calle arriba, la calle a[D]rriba,"]},
+        {"seccion": "copla", "versos": ["[D]si de tu cara sale,", "si de tu cara sale,", "[A7]si de tu cara [D]sale, ma[A7]mita [D]mía,", "la [A7]brasa viva, la brasa [D]viva?"]},
+        "final"
+      ]
+    },
+    {
+      "id": "la-tarara", "titulo": "La Tarara", "interprete": "Popular", "estilo": "popular", "tradicional": true,
+      "dificultad": 1, "bpm": 92, "compas": 2, "cejilla": 0, "ritmo": "dos", "percusion": "dos", "leccion": "rasgueos",
+      "nota": "Compás de dos y tres acordes: Lam, Rem y Mi. Ideal para coger el paso popular. La melodía está en Punteos.",
+      "secciones": {
+        "intro": {"nombre": "Intro", "compases": ["lam", "rem", "mi", "lam"]},
+        "copla": {"nombre": "Copla", "compases": ["lam", "rem", "rem", "lam", "lam", "rem", "mi", "mi"]},
+        "estribillo": {"nombre": "Estribillo", "dinamica": 1.1, "plato": true, "compases": ["lam", "lam", "mi", "mi", "lam", "lam rem", "mi", "lam"]},
+        "final": {"nombre": "Final", "compases": ["mi", "lam!"]}
+      },
+      "estructura": [
+        "intro",
+        {"seccion": "copla", "versos": ["[Am]Tiene la Ta[Dm]rara", "un vestido [Am]blanco", "que solo se [Dm]pone", "en el [E]Jueves Santo."]},
+        {"seccion": "estribillo", "versos": ["La Ta[Am]rara, sí,", "la Ta[E]rara, no,", "la Ta[Am]rara, madre, [Dm]que la [E]bailo [Am]yo."]},
+        {"seccion": "copla", "versos": ["[Am]Tiene la Ta[Dm]rara", "un dedito [Am]malo", "que no se lo [Dm]cura", "ningún [E]cirujano."]},
+        {"seccion": "estribillo", "versos": ["La Ta[Am]rara, sí,", "la Ta[E]rara, no,", "la Ta[Am]rara, madre, [Dm]que la [E]bailo [Am]yo."]},
+        "intro",
+        {"seccion": "copla", "versos": ["[Am]Tiene la Ta[Dm]rara", "un vestido [Am]blanco", "que solo se [Dm]pone", "en el [E]Jueves Santo."]},
+        {"seccion": "estribillo", "versos": ["La Ta[Am]rara, sí,", "la Ta[E]rara, no,", "la Ta[Am]rara, madre, [Dm]que la [E]bailo [Am]yo."]},
+        "final"
+      ]
+    },
+    {
+      "id": "el-vito", "titulo": "El vito", "interprete": "Popular", "estilo": "popular", "tradicional": true,
+      "dificultad": 2, "bpm": 180, "compas": 3, "cejilla": 0, "ritmo": "vals", "percusion": "popular-tres", "leccion": "rumba",
+      "nota": "El aire andaluz por excelencia: Mi manda, y todo acaba volviendo a Mi. Cada compás se siente casi como un solo golpe; empieza despacio. La melodía está en Punteos.",
+      "secciones": {
+        "intro": {"nombre": "Intro", "ritmo": "arpegio-tres", "dinamica": 0.85, "compases": ["mi", "fa-facil", "sol", "fa-facil", "mi", "mi"]},
+        "copla": {"nombre": "Copla", "compases": ["mi", "mi", "mi", "lam", "lam", "sol", "fa-facil", "mi"]},
+        "estribillo": {"nombre": "Estribillo", "dinamica": 1.1, "plato": true, "compases": ["mi7", "mi7", "mi7", "fa-facil . mi7", "mi7", "fa-facil", "sol", "fa-facil . mi"]},
+        "final": {"nombre": "Final", "compases": ["mi", "fa-facil", "sol", "fa-facil", "mi!"]}
+      },
+      "estructura": [
+        "intro",
+        {"seccion": "copla", "versos": ["Con el [E]vito, vito, [Am]vito,", "con el [G]vito, [Fmaj7]vito [E]va."]},
+        {"seccion": "copla", "versos": ["Con el [E]vito, vito, [Am]vito,", "con el [G]vito, [Fmaj7]vito [E]va."]},
+        {"seccion": "estribillo", "versos": ["Yo no [E7]quiero que me [Fmaj7]mi[E7]ren,", "que me [Fmaj7]pongo [G]colo[Fmaj7]rá. [E]"]},
+        {"seccion": "estribillo", "versos": ["Yo no [E7]quiero que me [Fmaj7]mi[E7]ren,", "que me [Fmaj7]pongo [G]colo[Fmaj7]rá. [E]"]},
+        "intro",
+        {"seccion": "copla", "versos": ["Con el [E]vito, vito, [Am]vito,", "con el [G]vito, [Fmaj7]vito [E]va."]},
+        {"seccion": "copla", "versos": ["Con el [E]vito, vito, [Am]vito,", "con el [G]vito, [Fmaj7]vito [E]va."]},
+        {"seccion": "estribillo", "versos": ["Yo no [E7]quiero que me [Fmaj7]mi[E7]ren,", "que me [Fmaj7]pongo [G]colo[Fmaj7]rá. [E]"]},
+        {"seccion": "estribillo", "versos": ["Yo no [E7]quiero que me [Fmaj7]mi[E7]ren,", "que me [Fmaj7]pongo [G]colo[Fmaj7]rá. [E]"]},
+        "final"
       ]
     }
   ]
