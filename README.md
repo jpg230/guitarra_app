@@ -22,7 +22,7 @@ npm run e2e        # la aplicación entera, en móvil y escritorio
 npm run iconos     # regenera los PNG desde icons/icono.svg
 ```
 
-Cada `push` a `main` pasa las pruebas y publica en GitHub Pages (`.github/workflows/publicar.yml`).
+Cada `push` a `main` pasa las pruebas y, si salen bien, publica en GitHub Pages a través de la rama `gh-pages` (`.github/workflows/publicar.yml`). Esa rama se genera sola: no se edita a mano.
 
 | Carpeta | Contenido |
 |---|---|

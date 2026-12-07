@@ -32,23 +32,24 @@ jobs:
     needs: probar
     runs-on: ubuntu-latest
     permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.despliegue.outputs.page_url }}
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - name: Preparar los archivos
         run: |
           mkdir _site
           cp -r index.html manifest.webmanifest sw.js css js data icons fonts _site/
+          touch _site/.nojekyll
           sed -i "s/const VERSION = 'desarrollo'/const VERSION = '${GITHUB_SHA::10}'/" _site/sw.js
           grep -q "${GITHUB_SHA::10}" _site/sw.js
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - id: despliegue
-        uses: actions/deploy-pages@v4
+      # GitHub Pages sirve la rama gh-pages, que solo lleva los archivos de la aplicación.
+      - name: Publicar en gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages
+          git --work-tree=_site read-tree --empty
+          git --work-tree=_site add -A -f .
+          arbol=$(git write-tree)
+          commit=$(git commit-tree "$arbol" -p FETCH_HEAD -m "Publicar ${GITHUB_SHA::10}")
+          git push origin "$commit:refs/heads/gh-pages"

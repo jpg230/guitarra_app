@@ -22,6 +22,7 @@ Aplicación personal para aprender guitarra desde cero. Interfaz en español; m�
 
 ## Decisiones
 
+- Publicación: `.github/workflows/publicar.yml` prueba y empuja los archivos a la rama `gh-pages`, que es la que sirve Pages. No editar esa rama a mano ni cambiar el origen de Pages sin cambiar el workflow.
 - Código, datos y comentarios en español. Nombres de acordes en español con el americano debajo.
 - Cuerdas de la sexta a la primera en todos los arrays.
 - «Fa fácil» es Fa con séptima mayor (xx3210), sin ninguna cejilla. Las canciones usan por defecto Fa fácil y Sim fácil; la opción «con cejilla de dedo» las cambia por las completas.
